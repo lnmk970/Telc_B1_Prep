@@ -14,7 +14,7 @@ GR=[(5,'Present tense'),(6,'sein and haben'),(7,'Questions and nominative'),(12,
 LK=[(2,'Imperative'),(10,'Word order'),(11,'Articles and pronouns'),(12,'Reflexive verbs'),(13,'Verbs with prepositions'),(5,'um … zu / damit'),(6,'Two-part connectors'),(16,'Relative clauses 2'),(17,'Fixed phrases'),(18,'Numbers, dates, times'),(3,'Präteritum')]
 def L(t,h,k=''): return {'t':t,'h':h,'k':k}
 days=[]
-for i in range(1,46):
+for i in range(1,62):
     T=[]; ph=''; goal=''
     if i<=24:
         ph='Phase 1 · Basics'; n,ti=GR[i-1]; f=day(n)
@@ -66,9 +66,29 @@ for i in range(1,46):
     elif i==44:
         ph='Phase 4 · Final'; goal='Everything repeated, early bedtime.'
         T=[L('Repeat the email templates and connector list','../Schreiben/index.html#vergleich','s'),L('Say Teil 1 and the Teil 2 / Teil 3 phrases aloud','../Sprechen/index.html','s'),L('Check the telc exam-day checklist (ID, pens, time, place)','../index.html#guide','g'),L('Review your mistake list from the mock tests','../Modelltests/index.html','m')]
-    else:
+    elif i==45:
         ph='Phase 4 · Final'; goal='Rest. Short and light.'
         T=[L('30 minutes: read the phrase lists once, no new material','../Sprechen/index.html#telc','s'),L('Pack your documents and plan the way to the exam','../index.html#guide','g'),L('Go to bed early','','')]
+    elif i==46:
+        ph='Exam 1'; goal='EXAM DAY 1 (about day 45 from today).'
+        T=[L('Exam day: be early, bring ID and pens, speak and write calmly','../index.html#guide','g'),L('Straight after: write down which parts felt weak (Lesen, Hören, Sprachbausteine, Schreiben, Sprechen)','','')]
+    elif i==47:
+        ph='Phase 5 · Second attempt'; goal='Know your weak parts.'
+        T=[L('Rest, then list the weakest 2 parts from exam 1 and the mistakes you remember','../Modelltests/index.html','m'),L('Light review: 15 words and one Geschichte aloud','../Geschichten/index.html','r')]
+    elif i<=59:
+        ph='Phase 5 · Second attempt'; k=i-48; wk=['Schreiben','Sprechen','Sprachbausteine','Hören','Lesen','Sprechen']
+        part=wk[k%len(wk)]
+        T=[L('Weak-spot work: %s (your two weakest parts first, redo what you got wrong)'%part,'../Schreiben/index.html#telc' if part=='Schreiben' else ('../Sprechen/index.html#telc' if part=='Sprechen' else '../Modelltests/index.html'),'s'),
+           L('Playground round: %s'%part,PG+('schreiben' if part=='Schreiben' else 'sprechen' if part=='Sprechen' else 'hoeren' if part=='Hören' else 'lesen'),'p'),
+           L('Redo one old mock test part under time (%s)'%part,'../Modelltests/mock-test-%02d/index.html'%(k%7+1),'m'),
+           L('15 new or weak words and one story aloud','../Wortschatz/index.html','w')]
+        goal='Repair: '+part+'.'
+    elif i==60:
+        ph='Phase 5 · Second attempt'; goal='Light review, rest.'
+        T=[L('Repeat templates and Sprechen phrases once','../Schreiben/index.html#vergleich','s'),L('Pack documents, early bedtime','../index.html#guide','g')]
+    else:
+        ph='Exam 2'; goal='EXAM DAY 2 (about day 60 from today).'
+        T=[L('Exam day: calm start, ID and pens, one change from last time (e.g. start with the weak part)','../index.html#guide','g')]
     days.append({'n':i,'ph':ph,'goal':goal,'t':T})
 PH={}
 rows=[]
@@ -92,7 +112,7 @@ main{max-width:820px;margin:0 auto;padding:6px 14px 90px}.info{background:#fff;b
 .day header{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}.dt{color:var(--mut);font-size:.85rem}.gl{color:var(--g);font-size:.88rem;margin-left:auto}
 .day ul{list-style:none;margin:0;padding:0}.day li{padding:5px 0;border-top:1px dashed var(--line)}.day label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}.go{font-weight:700;color:#1d4f7a;white-space:nowrap}
-</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>45-Tage-Plan</h1><p class="sub">Compressed telc B1 plan for beginners · about 2 hours a day · every task opens the right page</p></div></header>
+</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>45-Tage-Plan + Zweitversuch</h1><p class="sub">Exam 1 about day 45–46, exam 2 about day 60–61 · about 2 hours a day · every task opens the right page</p></div></header>
 <div class="ctl"><div class="w"><label>Start: <input type="date" id="st"></label><span id="cd"></span><div class="pb"><i id="bar"></i></div><b id="pc">0 %</b></div></div>
 <main><div class="info"><b>How to use it</b><ul><li>Each day has 4 tasks of about 30 minutes. Tick them when done; your progress stays on this device.</li>
 <li>Set your start date above. Today's day gets a yellow frame. If you miss a day, do not stack two days: finish the unticked tasks first.</li>
@@ -108,7 +128,7 @@ function upd(){const b=$$('input[type=checkbox]');let c=0;b.forEach(x=>{x.checke
  const p=Math.round(c/b.length*100);$('#bar').style.width=p+'%';$('#pc').textContent=p+' %';
  const s0=new Date($('#st').value+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);const idx=Math.round((t-s0)/864e5)+1;
  $$('.day').forEach(d=>{const n=+d.dataset.n,dt=new Date(s0);dt.setDate(dt.getDate()+n-1);d.querySelector('.dt').textContent=dt.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});d.classList.toggle('today',n===idx)});
- $('#cd').textContent=idx<1?'starts in '+(1-idx)+' days':idx>45?'plan finished':'Tag '+idx+' of 45';}
+ $('#cd').textContent=idx<1?'starts in '+(1-idx)+' days':idx>61?'plan finished':'Tag '+idx+' of 61';}
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k){if(e.target.checked)done[e.target.dataset.k]=1;else delete done[e.target.dataset.k];s('done',done);upd()}});
 $('#st').onchange=()=>{s('start',$('#st').value);upd()};upd();
 const t=document.querySelector('.day.today');if(t)t.scrollIntoView({block:'center'});
