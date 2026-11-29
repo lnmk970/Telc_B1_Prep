@@ -12,57 +12,65 @@ GR=[(5,'Present tense'),(6,'sein and haben'),(7,'Questions and nominative'),(12,
 (28,'dass'),(29,'wenn'),(35,'Präteritum war/hatte'),(33,'Two-way prepositions'),(40,'Adjective endings'),(43,'Relative clauses'),
 (47,'deshalb / trotzdem'),(49,'Infinitive with zu'),(54,'Konjunktiv II (polite wishes)'),(61,'als / wenn'),(68,'Passive'),(70,'wegen / trotz')]
 LK=[(2,'Imperative'),(10,'Word order'),(11,'Articles and pronouns'),(12,'Reflexive verbs'),(13,'Verbs with prepositions'),(5,'um … zu / damit'),(6,'Two-part connectors'),(16,'Relative clauses 2'),(17,'Fixed phrases'),(18,'Numbers, dates, times'),(3,'Präteritum')]
+LK2=[(2, 'Imperative'), (3, 'Präteritum of regular verbs'), (4, 'Future and werden'), (5, 'um … zu / damit'), (6, 'Two-part connectors'), (7, 'Konjunktiv II of the past'), (8, 'Passive Präteritum and lassen'), (9, 'n-declension, man/jemand, word building'), (10, 'Word order'), (11, 'Articles, possessives, pronouns'), (12, 'Reflexive verbs'), (13, 'Verbs with prepositions'), (14, 'Participle I and II as adjective'), (15, 'Genitive'), (16, 'Relative clauses 2'), (17, 'Fixed phrases'), (18, 'Numbers, dates, times'), (1, 'Pronunciation')]
 def L(t,h,k=''): return {'t':t,'h':h,'k':k}
 days=[]
 for i in range(1,62):
     T=[]; ph=''; goal=''
-    if i<=24:
-        ph='Phase 1 · Basics'; n,ti=GR[i-1]; f=day(n)
-        T.append(L('Learn 15 new words and say each aloud 3 times','../Wortschatz/index.html','w'))
-        T.append(L('Grammar: '+ti+' (read, then do the exercises)',('../%s/day.html'%f) if f else '../index.html#plan','g'))
+    if i<=18:
+        ph='Phase 1 · Basics (Tag 1-18)'
+        gi=[2*(i-1),2*(i-1)+1] if i>=1 else [0]
+        # 24 grammar topics in 18 days: days 1-12 one topic, days 13-18 two topics
+        idx=list(range(i-1,i)) if i<=12 else [12+2*(i-13),12+2*(i-13)+1]
+        gs=[GR[k] for k in idx if k<len(GR)]
+        T.append(L('Learn 20 new words and say each aloud 3 times','../Wortschatz/index.html','w'))
+        for n,ti in gs:
+            f=day(n); T.append(L('Grammar: '+ti+' (read, then do the exercises)',('../%s/day.html'%f) if f else '../index.html#plan','g'))
         r=i%3
-        if i<=6:
-            T.append(L('Sprechen Teil 1: learn 2 of the 7 points as full sentences (name, origin, city, job…)','../Sprechen/index.html#teil1','s'))
-            T.append(L('Schreiben basics: greeting and closing for du and Sie','../Schreiben/index.html#grundlagen','s'))
-            goal='Introduce yourself in 7 sentences.'
+        if i<=5:
+            T.append(L('Sprechen Teil 1: learn 2 of the 7 points as full sentences (name, origin, city, job, hobby…)','../Sprechen/index.html#teil1','s'))
+            T.append(L('Schreiben basics: greeting and closing for du and Sie','../Schreiben/index.html#grundlagen','s')); goal='Introduce yourself in 7 sentences.'
         elif r==0:
             T.append(L('Schreiben: write one reply to a telc task (4 Leitpunkte), then compare with the model','../Schreiben/index.html#telc','s'))
-            T.append(L('Read one Geschichte aloud (10 min)','../Geschichten/index.html','r'))
-            goal='One email written by yourself.'
+            T.append(L('Read one Geschichte aloud (10 min)','../Geschichten/index.html','r')); goal='One email written by yourself.'
         elif r==1:
-            T.append(L('Sprechen Teil 2: report a text in your own words (use the phrases), say it aloud','../Sprechen/index.html#teil2','s'))
-            T.append(L('Playground: one Sprechen Teil 2 task','%ssprechen&teil=2'%PG,'p'))
-            goal='Report and opinion aloud, 2 minutes.'
+            T.append(L('Sprechen Teil 2: report a text in your own words, say it aloud','../Sprechen/index.html#teil2','s'))
+            T.append(L('Playground: one Sprechen Teil 2 task','%ssprechen&teil=2'%PG,'p')); goal='Report and opinion aloud, 2 minutes.'
         else:
             T.append(L('Sprechen Teil 3: plan together, practise proposing and reacting','../Sprechen/index.html#teil3','s'))
-            T.append(L('Playground: one Lesen or Hören round','%slesen'%PG,'p'))
-            goal='Agree a time and place aloud.'
-    elif i<=35:
-        ph='Phase 2 · Practice by part'; k=i-25
-        n,ti=LK[k%len(LK)]
-        T.append(L('Learn 15 new words and review the old ones','../Wortschatz/index.html','w'))
-        T.append(L('Extra lesson N%d: %s'%(n,ti),'../Lektionen/N%d.html'%n,'g'))
+            T.append(L('Playground: one Lesen or Hören round','%slesen'%PG,'p')); goal='Agree a time and place aloud.'
+    elif i<=28:
+        ph='Phase 2 · Extra grammar and Wortschatz (Tag 19-28)'; k=i-19
+        ns=[(LK2[2*k]),(LK2[2*k+1])] if 2*k+1<len(LK2) else [LK2[-1]]
+        T.append(L('Learn 20 new words and review the old ones','../Wortschatz/index.html','w'))
+        for n,ti in ns: T.append(L('Extra lesson N%d: %s'%(n,ti),'../Lektionen/N%d.html'%n,'g'))
         c=k%4
         if c==0:
             T.append(L('Schreiben: one informal and one semi-formal reply, each in 30 minutes','../Schreiben/index.html#telc','s')); goal='Two emails in time.'
-            T.append(L('Playground: Schreiben task, check yourself with the list','%sschreiben'%PG,'p'))
         elif c==1:
-            T.append(L('Sprechen Teil 2: two different topics, speak 2 minutes each','../Sprechen/index.html#teil2','s')); goal='Two topics reported and discussed.'
-            T.append(L('Playground: Sprechen Teil 2 task','%ssprechen&teil=2'%PG,'p'))
+            T.append(L('Sprechen Teil 2: two different topics, 2 minutes each','../Sprechen/index.html#teil2','s')); goal='Two topics reported and discussed.'
         elif c==2:
             T.append(L('Sprechen Teil 3: two planning cards with a partner (or aloud alone)','../Sprechen/index.html#teil3','s')); goal='Two plans agreed aloud.'
-            T.append(L('Hören and Lesen: one Playground round of each','%shoeren'%PG,'p'))
         else:
-            T.append(L('Sprechen Teil 1: all 7 points without notes, then answer questions','../Sprechen/index.html#teil1','s')); goal='Teil 1 without notes.'
-            T.append(L('Schreiben: rewrite yesterday\'s email with better connectors','../Schreiben/index.html#konnektoren','s'))
-    elif i<=43:
-        ph='Phase 3 · Mock tests'; m=i-36
-        mt=m%7+1 if m<7 else 1
+            T.append(L('Sprechen Teil 1 without notes, then answer questions','../Sprechen/index.html#teil1','s')); goal='Teil 1 without notes.'
+        T.append(L('Playground: one round of Hören or Lesen','%s%s'%(PG,'hoeren' if k%2 else 'lesen'),'p'))
+    elif i<=35:
+        ph='Phase 3 · Every exam part, full practice (Tag 29-35)'; k=i-29
+        part=['Lesen','Sprachbausteine','Hören','Schreiben','Sprechen','Lesen + Hören','Schreiben + Sprechen'][k]
+        T.append(L('Learn 20 new words, review all old ones','../Wortschatz/index.html','w'))
+        T.append(L('Exam part full practice: %s (timed, then check every answer)'%part,'../Modelltests/index.html','m'))
+        T.append(L('Playground: two rounds of the weakest part','%s%s'%(PG,'schreiben' if 'Schreiben' in part else 'sprechen' if 'Sprechen' in part else 'hoeren' if 'Hören' in part else 'lesen'),'p'))
+        T.append(L('Write down every mistake and the rule behind it','','g')); goal='Full practice: '+part+'.'
+    elif i<=42:
+        ph='Phase 4 · Mock tests (Tag 36-42)'; mt=i-35
         T=[L('Mock test %d: Lesen, Sprachbausteine and Hören (timed, ~110 min)'%mt,'../Modelltests/mock-test-%02d/index.html'%mt,'m'),
            L('Write the Schreiben task of this mock test in 30 minutes','../Modelltests/mock-test-%02d/index.html'%mt,'m'),
            L('Mark every mistake and write the correct answer next to it','../Modelltests/index.html','g'),
            L('Speak the Sprechen parts aloud (record on your phone, listen once)','../Sprechen/index.html','s')]
         goal='A full mock test with your score noted.'
+    elif i==43:
+        ph='Phase 4 · Mock tests (Tag 36-42)'; goal='Fix your repeated mistakes.'
+        T=[L('Review all mistake notes from the mocks and redo those exercises','../Modelltests/index.html','g'),L('Repeat the weakest exam part once more, timed','../Modelltests/index.html','m'),L('Speak Teil 1, 2 and 3 once each, aloud','../Sprechen/index.html','s')]
     elif i==44:
         ph='Phase 4 · Final'; goal='Everything repeated, early bedtime.'
         T=[L('Repeat the email templates and connector list','../Schreiben/index.html#vergleich','s'),L('Say Teil 1 and the Teil 2 / Teil 3 phrases aloud','../Sprechen/index.html','s'),L('Check the telc exam-day checklist (ID, pens, time, place)','../index.html#guide','g'),L('Review your mistake list from the mock tests','../Modelltests/index.html','m')]
@@ -112,7 +120,7 @@ main{max-width:820px;margin:0 auto;padding:6px 14px 90px}.info{background:#fff;b
 .day header{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}.dt{color:var(--mut);font-size:.85rem}.gl{color:var(--g);font-size:.88rem;margin-left:auto}
 .day ul{list-style:none;margin:0;padding:0}.day li{padding:5px 0;border-top:1px dashed var(--line)}.day label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}.go{font-weight:700;color:#1d4f7a;white-space:nowrap}
-</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>45-Tage-Plan + Zweitversuch</h1><p class="sub">Exam 1 about day 45–46, exam 2 about day 60–61 · about 2 hours a day · every task opens the right page</p></div></header>
+</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>45-Tage-Plan + Zweitversuch</h1><p class="sub">All learning done by Tag 43 · exam 1 about day 45–46, exam 2 about day 60–61 · about 2 to 3 hours a day · every task opens the right page</p></div></header>
 <div class="ctl"><div class="w"><label>Start: <input type="date" id="st"></label><span id="cd"></span><div class="pb"><i id="bar"></i></div><b id="pc">0 %</b></div></div>
 <main><div class="info"><b>How to use it</b><ul><li>Each day has 4 tasks of about 30 minutes. Tick them when done; your progress stays on this device.</li>
 <li>Set your start date above. Today's day gets a yellow frame. If you miss a day, do not stack two days: finish the unticked tasks first.</li>
