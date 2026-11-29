@@ -65,6 +65,59 @@ t3 = '''<section id="teil3" class="grp formal"><h2>Teil 3: Gemeinsam planen <sma
 <h3 class="sh">4 · Weitere Beispielgespräche (Aufgaben 1–9)</h3>%s<h3 class="sh">5 · %s <small class="en">%s</small></h3><p class="en">%s</p><div class="mail">%s</div><p class="de"><b>Weitere Themen:</b> %s</p>%s</section>''' % (
     tmpl(T3_TEMPLATE), banks(T3_BANK), ''.join(t3dialog(d, i) for i, d in enumerate(T3_DIALOGS)), ''.join(t3x(d) for d in T3_EXTRA), e(P['t']), e(P['te']), e(P['how']), dialog(P['de']), e(' · '.join(P['topics'])), tips(T3_TIPS))
 
+
+# ---------------------------------------------------------------- telc exam format additions
+import telc_sp as TC
+def _tb(rows, head=None):
+    h = '<tr>%s</tr>' % ''.join('<th>%s</th>' % e(x) for x in head) if head else ''
+    return '<table class="tb">%s%s</table>' % (h, ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows))
+def _de_en(d, n): return '<p class="de">%s</p><p class="en">%s</p>' % (e(d), e(n))
+exam = ('<section id="telc" class="grp telc"><h2>Die telc-Prüfung Sprechen <small>How the oral exam works</small></h2>'
+        '<h3 class="sh">1 · Ablauf und Punkte</h3>' + _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), _de_en(c, d)) for a, b, c, d in TC.EXAM_ROWS]) +
+        '<h3 class="sh">2 · Vier Bewertungskriterien</h3>' + _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), _de_en(c, d)) for a, b, c, d in TC.CRIT4]) +
+        '<p class="note"><span class="de">%s</span><br><span class="en">%s</span></p>' % (e(TC.CRIT4_NOTE[0]), e(TC.CRIT4_NOTE[1])) +
+        '<h3 class="sh">3 · 20 Minuten Vorbereitung <small class="en">suggested split</small></h3>' + _tb([('<b>%s</b>' % e(a), '<b>%s</b>' % e(b), '<span class="en">%s</span>' % e(c)) for a, b, c in TC.PREP]) +
+        '<p class="note en"><b>Rules for your notes:</b> keywords only, no full sentences. You may take the notes in, but do not read from them. You get a separate sheet for each part, and notes may not be written on the task sheet itself.</p></section>')
+
+def _react():
+    out = ''
+    for t, te, items in TC.REACT:
+        li = ''.join('<li><span class="de">%s</span><span class="en">%s</span></li>' % (mk(d), e(n)) for d, n in items)
+        out += '<details class="bk"><summary><b>%s</b><small>%s</small></summary><ul class="bl">%s</ul></details>' % (e(t), e(te), li)
+    return out
+t1add = ('<h3 class="sh">A · Die sieben festen Themen <small class="en">same in every exam, prepare at home</small></h3>' +
+         _tb([('<b>%s %s</b><span class="en">%s</span>' % (a, e(b), e(c)), '<span class="de">%s</span>' % e(d), '<span class="de">%s</span><br><span class="de">%s</span>' % (e(f), e(g))) for a, b, c, d, f, g, h, i in TC.SEVEN], ['Thema', 'Notizen (Stichwörter)', 'Fragen du · Sie']) +
+         '<h3 class="sh">B · Sätze zu jedem Thema</h3>' + ''.join('<div class="tl2"><p class="meta">%s %s</p><p class="de">%s</p><p class="en">%s</p></div>' % (a, e(b), mk(h), e(i)) for a, b, c, d, f, g, h, i in TC.SEVEN) +
+         '<h3 class="sh">C · Kurz oder lang antworten?</h3>' + ''.join('<div class="card"><p class="de bad">%s</p><p class="de good">%s</p><p class="en">%s</p></div>' % (e(a), e(b), e(c)) for a, b, c in TC.SHORT_LONG) +
+         '<h3 class="sh">D · Reagieren und nachfragen</h3>' + _react() +
+         '<div class="tips"><b>Regeln für Teil 1</b><ul>%s</ul></div>' % ''.join('<li>%s</li>' % e(x) for x in TC.T1_RULES) +
+         '<h3 class="sh">E · Weitere Vorlagen und Beispiele</h3>')
+def _t2task(T):
+    return ('<details class="lt" id="%s"><summary><b>%s</b><small>%s</small></summary><div class="in">' % (T['id'], e(T['t']), e(T['te'])) +
+            '<div class="task"><b>Teilnehmer:in A liest</b><p class="de">%s</p><b>Teilnehmer:in B liest</b><p class="de">%s</p><p class="meta">Notizen A: %s</p></div>' % (e(T['a']), e(T['b']), e(T['notes'])) +
+            '<h4>A berichtet</h4><div class="mail"><p class="de">%s</p><p class="en">%s</p></div>' % (mk(T['ra'][0]), e(T['ra'][1])) +
+            '<h4>B berichtet</h4><div class="mail"><p class="de">%s</p><p class="en">%s</p></div>' % (mk(T['rb'][0]), e(T['rb'][1])) +
+            '<h4>Austausch</h4>' + dialog(T['dlg']) + '</div></details>')
+t2add = ('<h3 class="sh">A · So läuft Teil 2 ab <small class="en">the real format</small></h3>' +
+         _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), '<span class="en">%s</span>' % e(c)) for a, b, c in TC.T2_STEPS]) +
+         '<h3 class="sh">B · Notizen: Stichwörter und umformulieren</h3>' + _tb([('<span class="de">%s</span>' % e(a), '<span class="en">%s</span>' % e(b)) for a, b in TC.NOTE_REPHRASE]) +
+         '<h3 class="sh">C · Vorlage</h3>' + tmpl(TC.T2_TEMPLATE) + '<h3 class="sh">D · Bausteine</h3>' + banks(TC.T2_BANKS) +
+         '<h3 class="sh">E · Pro und Kontra: Ideen für sechs Themen</h3>' + _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), '<span class="de">+ %s</span>' % e(c), '<span class="de">– %s</span>' % e(d)) for a, b, c, d in TC.PROCON], ['Thema', 'dafür', 'dagegen']) +
+         '<h3 class="sh">F · Drei Musteraufgaben im neuen Format</h3><p class="en note">Each task: two opposite opinion texts, the reports of A and B, and the discussion. Cover the model and try to report the text yourself first.</p>' + ''.join(_t2task(T) for T in TC.T2_TASKS) +
+         '<h3 class="sh">G · Ältere Aufgabenform: Grafik oder Text <small class="en">extra practice</small></h3>')
+t3add = ('<h3 class="sh">A · Der Ablauf in sechs Schritten</h3>' + _tb([('<b>%s %s</b><span class="en">%s</span>' % (a, e(b), e(c)), '<span class="de">%s</span>' % e(d)) for a, b, c, d in TC.T3_FLOW]) +
+         '<h3 class="sh">B · Mehr Bausteine</h3>' + banks(TC.T3_NEW_BANKS) +
+         '<h3 class="sh">C · Termine vereinbaren: Mini-Gespräche</h3>' + ''.join('<div class="card">%s</div>' % dialog(d) for d in TC.T3_TERMIN) +
+         '<h3 class="sh">D · Weitere Vorlagen und Beispiele</h3>')
+def _ins(sec, add):
+    i = sec.index('</h2>') + 5
+    return sec[:i] + add + sec[i:]
+t1 = _ins(t1, t1add); t2 = _ins(t2, t2add); t3 = _ins(t3, t3add)
+CSS_T = '''
+.tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en,.tb td .de{display:block}.tb td:first-child{width:30%}
+.grp.telc h2{border-color:#1fa971}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.de.bad{color:#a5281b;text-decoration:line-through}.de.good{color:#117a4e;font-weight:600}.in h4{margin:14px 0 4px}
+'''
+
 LEG = '<div class="legend"><b>Legende</b> <u class="re">unterstrichen = wiederverwendbare Wendung</u> <span class="gap">gelb = Lücke zum Ausfüllen</span> <span class="en">grün = English</span></div>'
 CSS = CSS0 + '''
 .legend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
@@ -83,7 +136,7 @@ details.lt summary .wc{margin-left:auto;color:var(--mut);font-size:.82rem}.mail 
 page = '''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sprechen-Vorlagen · telc B1</title><link rel="icon" type="image/png" href="../icon-192.png"><style>%(css)s</style></head><body>
 <header><div class="wrap"><a href="../index.html">← Startseite</a><h1>Sprechen-Vorlagen</h1><p class="sub">telc B1 mündliche Prüfung: Teil 1, 2 und 3 · Vorlagen, Bausteine und Beispielgespräche mit englischer Hilfe</p></div></header>
-<div class="bar"><div class="wrap"><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#teil3">Teil 3</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
+<div class="bar"><div class="wrap"><a href="#telc">Prüfung</a><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#teil3">Teil 3</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
 <main>%(leg)s<section><h2>Überblick <small>The oral exam</small></h2><div class="grid">%(ov)s</div></section>
 %(t1)s%(t2)s%(t3)s</main>
 <script>
@@ -94,6 +147,6 @@ var all=false;op.onclick=function(){all=!all;document.querySelectorAll('details.
 function openHash(){var h=location.hash.slice(1);var d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 addEventListener('hashchange',openHash);openHash()})();
 </script></body></html>
-''' % dict(css=CSS, leg=LEG, ov=ov, t1=t1, t2=t2, t3=t3)
+''' % dict(css=CSS + CSS_T, leg=LEG, ov=ov, t1=exam + t1, t2=t2, t3=t3)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 print('built', len(page), 'bytes')

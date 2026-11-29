@@ -202,11 +202,58 @@ details.bk>summary::-webkit-details-marker{display:none}details.bk>summary small
 details.lt summary .wc{margin-left:auto;color:var(--mut);font-size:.82rem}.mail .de{font-size:1.05rem}
 .bar a.f{background:#d9e8f5}.bar a.i{background:#ffe6c7}
 '''
+
+# ---------------------------------------------------------------- telc exam format section
+from telc import GLANCE, CRIT, PLAN, REGISTER, REGISTER_RULE, CONN, VARY, ERRORS, TASKS
+def _tb(rows, head=None):
+    h = '<tr>%s</tr>' % ''.join('<th>%s</th>' % e(x) for x in head) if head else ''
+    return '<table class="tb">%s%s</table>' % (h, ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows))
+def telc_section():
+    g = _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), '<p class="de">%s</p><p class="en">%s</p>' % (e(c), e(d))) for a, b, c, d in GLANCE])
+    crit = ''
+    for t, te, rows, q in CRIT:
+        li = ''.join('<li><b>%s</b> %s</li>' % (e(a), e(b)) for a, b in rows)
+        crit += '<div class="card"><h3>%s <small>%s</small></h3><ul class="cl">%s</ul><p class="en">%s</p></div>' % (e(t), e(te), li, e(q))
+    plan = _tb([('<b>%s</b>' % e(a), '<p class="de"><b>%s</b></p><p class="en">%s</p>' % (e(b), e(c))) for a, b, c in PLAN])
+    reg = _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), '<p class="de">%s</p>' % e(c), '<p class="de">%s</p>' % e(d)) for a, b, c, d in REGISTER], ['Register', 'Anrede', 'Gruß'])
+    reg += '<p class="note"><span class="de">%s</span><br><span class="en">%s</span></p>' % (e(REGISTER_RULE[0]), e(REGISTER_RULE[1]))
+    conn = ''
+    for t, te, items in CONN:
+        li = ''.join('<li><span class="de">%s</span><span class="en">%s</span></li>' % (mk(d), e(n)) for d, n in items)
+        conn += '<details class="bk"><summary><b>%s</b><small>%s</small></summary><ul class="bl">%s</ul></details>' % (e(t), e(te), li)
+    vary = ''.join('<div class="card %s"><h3>%s</h3><p class="de">%s</p><p class="en">%s</p></div>' % (c, t, mk(d), e(n)) for c, t, (d, n) in zip(['bad', 'good'], ['Schwach', 'Besser'], VARY))
+    err = _tb([('<span class="de bad">%s</span>' % e(a), '<span class="de good">%s</span>' % e(b), '<span class="en">%s</span>' % e(c)) for a, b, c in ERRORS], ['Falsch', 'Richtig', 'Why'])
+    tasks = ''
+    for T in TASKS:
+        words = len(plain(T['de']).split())
+        lp = ''.join('<li>%s <small class="en">%s</small></li>' % (e(a), e(b)) for a, b in zip(T['lp'], T['notes']))
+        tasks += ('<details class="lt" id="%s"><summary><b>%s</b><small>%s · %s</small><span class="wc">%d Wörter</span></summary><div class="in">'
+                  '<div class="task"><b>Sie haben diese E-Mail bekommen</b><div class="mail"><p class="de">%s</p></div>'
+                  '<p><b>Schreiben Sie etwas zu allen vier Punkten:</b></p><ul class="cl">%s</ul><p class="en"><b>Order:</b> %s</p></div>'
+                  '<div class="mail"><p class="de">%s</p><p class="en">%s</p></div><p class="note en"><b>Why this works:</b> %s</p></div></details>') % (
+            T['id'], e(T['t']), e(T['te']), e(T['reg']), words, e(T['mail']).replace('\n', '<br>'), lp, e(T['order']),
+            mk(T['de']).replace('\n\n', '</p><p class="de">').replace('\n', '<br>'), e(T['en']), e(T['why']))
+    return ('<section id="telc" class="grp telc"><h2>Die telc-Schreibaufgabe <small>The real exam task: reply to an e-mail</small></h2>'
+            '<p class="en note">In the telc B1 exam you only write <b>one</b> kind of text: a reply to a private or semi-formal e-mail, with four Leitpunkte. Formal letters (complaint, application, cancellation) below are extra practice for register and for Sprachbausteine Teil 2, they are not the Schreiben task.</p>'
+            '<h3 class="sh">1 · Auf einen Blick</h3>' + g +
+            '<h3 class="sh">2 · So wird bewertet <small class="en">official criteria in short</small></h3>' + crit +
+            '<h3 class="sh">3 · 30-Minuten-Plan</h3>' + plan +
+            '<h3 class="sh">4 · Anrede und Gruß: das richtige Register</h3>' + reg +
+            '<h3 class="sh">5 · Sätze verbinden und Satzanfänge variieren</h3>' + conn + vary +
+            '<h3 class="sh">6 · Typische Fehler</h3>' + err +
+            '<h3 class="sh">7 · Vier Musteraufgaben im telc-Format</h3><p class="en note">Each task: the received e-mail, the four Leitpunkte with keywords, and a model answer. Try to write your own answer first.</p>' + tasks + '</section>')
+TELC = telc_section()
+CSS_T = '''
+.tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en{display:block}.tb td:first-child{width:30%}
+.cl{padding-left:1.1em;margin:.3em 0}.cl li{margin:.35em 0}.grp.telc h2{border-color:#1fa971}.card.bad{border-top:4px solid #c0392b}.card.good{border-top:4px solid #1fa971}.de.bad{color:#a5281b;text-decoration:line-through}.de.good{color:#117a4e;font-weight:600}
+'''
+
 page = '''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Schreiben-Vorlagen · telc B1</title><link rel="icon" type="image/png" href="../icon-192.png"><style>%(css)s</style></head><body>
 <header><div class="wrap"><a href="../index.html">← Startseite</a><h1>Schreiben-Vorlagen</h1><p class="sub">telc B1 · Vorlagen, Bausteine und Beispiel-E-Mails, formell und informell, mit englischer Hilfe</p></div></header>
-<div class="bar"><div class="wrap"><a href="#grundlagen">Grundlagen</a><a class="f" href="#formell">Formell (Sie)</a><a class="i" href="#informell">Informell (du)</a><a href="#grammatik">Grammatik</a><a href="#fehler">Fehler</a><a href="#vergleich">Sie | du</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
+<div class="bar"><div class="wrap"><a href="#telc">telc-Aufgabe</a><a href="#grundlagen">Grundlagen</a><a class="f" href="#formell">Formell (Sie)</a><a class="i" href="#informell">Informell (du)</a><a href="#grammatik">Grammatik</a><a href="#fehler">Fehler</a><a href="#vergleich">Sie | du</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
 <main>%(leg)s%(intro)s
+%(telc)s
 <div id="grundlagen">%(struct)s</div>
 %(formal)s
 %(informal)s
@@ -221,7 +268,7 @@ var all=false;op.onclick=function(){all=!all;document.querySelectorAll('details.
 function openHash(){var h=location.hash.slice(1);var d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 addEventListener('hashchange',openHash);openHash()})();
 </script></body></html>
-''' % dict(css=CSS, leg=LEG, intro=INTRO, struct=STRUCT,
+''' % dict(css=CSS + CSS_T, leg=LEG, telc=TELC, intro=INTRO, struct=STRUCT,
            formal=group('formal', FORMAL_EMAILS, 'formell', 'Formelle E-Mails und Briefe', 'Formal (Sie)', 'Use for authorities, companies, landlords, schools, employers. Always: Sie, Betreff, Sehr geehrte…, Mit freundlichen Grüßen.'),
            informal=group('informal', INFORMAL_EMAILS, 'informell', 'Informelle E-Mails', 'Informal (du)', 'Use for friends and family. Always: du, Liebe/Lieber…, Viele Grüße. Warm and personal, but still complete sentences and all four content points.'),
            gram=GRAM, side=SIDE)

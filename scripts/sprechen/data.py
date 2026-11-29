@@ -3,7 +3,7 @@
 
 OVERVIEW = [
  ('Teil 1: Kontaktaufnahme', 'Part 1: getting to know each other', 'ca. 3 Min.', 'You introduce yourself and ask your partner questions (name, home, family, job, hobbies, German). Decide at the start: du or Sie, and keep it.'),
- ('Teil 2: Gespräch über ein Thema', 'Part 2: talking about a topic', 'ca. 6 Min.', 'You get a graphic or a short text. Summarise it in your own words, say your own experience and opinion, then ask your partner.'),
+ ('Teil 2: Gespräch über ein Thema', 'Part 2: talking about a topic', 'ca. 6 Min.', 'You and your partner each read a different opinion on the same topic. Report it in your own words, then discuss: your opinion, your experience, questions to your partner.'),
  ('Teil 3: Gemeinsam planen', 'Part 3: planning together', 'ca. 6 Min.', 'You plan an event with your partner (trip, party, gift). Discuss every point on the note, suggest, agree, doubt, and reach a decision together.'),
 ]
 
