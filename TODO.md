@@ -96,6 +96,8 @@ Goal: someone with A1 German and 60 days until the exam can pass telc B1 with th
 
 ### Stories (Geschichten)
 
+- [x] **Sprechen Teil 2 in all 78 stories now follows the real partner flow (05.12.2026):** Prüfer asks Manoj about his sheet (Text 1) → Manoj reports, then gives topic, experience, pros/cons, example → Prüfer asks Anna about her sheet (Text 2) → Anna reports and tells her own experience → Prüfer: „Wie sehen Sie beide das?“ → opinion, dialogue, conclusion → tips „So geht es“ / „So nicht“. Headers are normalised („Sprechen Teil 2 · Über ein Thema sprechen: …“), the presentation endings („Vielen Dank für Ihre Aufmerksamkeit“) are gone. The official booklet has only the examiner script and the criteria, no model answers.
+
 - [x] **Sprechen Teil 2 rewritten in 17 stories** (S16, S19, S20, S22, S24, S30–S36, S38, S39, S40, S58, S66). Each has:
   - a real discussion question,
   - two contrasting opinion texts,
@@ -135,7 +137,8 @@ Goal: someone with A1 German and 60 days until the exam can pass telc B1 with th
 | `scripts/lektionen/build.py` | Builds the extra lessons from `content.py` |
 | `scripts/fixes/exam_facts_2026-11-24.py` | 4 Leitpunkte, word count, Hören guide |
 | `scripts/fixes/sprechen_teil2_2026-11-24.py` | Sprechen Teil 2 in telc format |
-| `scripts/fixes/teil2_rewrite.js` + `teil2_content.js` | Teil 2 in the 17 stories, grammar-note fixes |
+| `scripts/fixes/teil2_rewrite.js` + `teil2_content.js` | Teil 2 in the 17 stories, grammar-note fixes (run before the flow script; do not re-run afterwards) |
+| `scripts/fixes/teil2_flow_2026-12-05.js` + `teil2_flow_content.js` | Partner flow (Text 1 Manoj / Text 2 Anna) in all 78 stories |
 | `scripts/fixes/geschichten_fix_2026-11-24.js` | Grammar and label fixes in the stories |
 | `scripts/fixes/mock_hoeren1_2026-11-24.py` + `mock_hoeren1_content.py` | New Hören Teil 1 in the 7 mock tests |
 | `scripts/fixes/sprechen_models_*.py`, `sprechen_full_*.py` (+ `*_content.py`) | Speaking model answers in telc format |
