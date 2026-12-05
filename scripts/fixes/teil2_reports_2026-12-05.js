@@ -19,11 +19,11 @@ let n = 0;
 for (const s of S) {
   const rep = R[s.id]; if (!rep) throw new Error(s.id + ': no report');
   [['Text 1', 'Manoj berichtet', rep[0]], ['Text 2', 'Anna berichtet', rep[1]]].forEach(([tl, bl, [de, en]]) => {
-    const t = s.s.find(r => r[2] === tl), k = s.s.findIndex(r => r[2] === bl);
+    const t = s.s.find(r => r[2] === tl), k = s.s.findIndex(r => r[2] === bl || (bl === 'Anna berichtet' && r[2] === 'Peter berichtet'));
     if (!t || k < 0) throw new Error(s.id + ': flow rows missing');
     const nm = (strip(t[0]).match(/– ([^,]+),/) || [])[1].split(' ').pop();   // surname or first name
     if (!de.includes(nm)) throw new Error(s.id + ': name ' + nm + ' not in report');
-    const row = [tooltips(de, s.w), en, bl];
+    const row = [tooltips(de, s.w), en, s.s[k][2]];
     autoAnnotate([row], 2);
     s.s[k] = row; n++;
   });
