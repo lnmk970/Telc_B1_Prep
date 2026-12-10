@@ -12,20 +12,26 @@ GR=[(5,'Present tense'),(6,'sein and haben'),(7,'Questions and nominative'),(12,
 (28,'dass'),(29,'wenn'),(35,'Präteritum war/hatte'),(33,'Two-way prepositions'),(40,'Adjective endings'),(43,'Relative clauses'),
 (47,'deshalb / trotzdem'),(49,'Infinitive with zu'),(54,'Konjunktiv II (polite wishes)'),(61,'als / wenn'),(68,'Passive'),(70,'wegen / trotz')]
 LK_OLD=[(2,'Imperative'),(10,'Word order'),(11,'Articles and pronouns'),(12,'Reflexive verbs'),(13,'Verbs with prepositions'),(5,'um … zu / damit'),(6,'Two-part connectors'),(16,'Relative clauses 2'),(17,'Fixed phrases'),(18,'Numbers, dates, times'),(3,'Präteritum')]
-LK2=[(2, 'Imperative'), (3, 'Präteritum of regular verbs'), (4, 'Future and werden'), (5, 'um … zu / damit'), (6, 'Two-part connectors'), (7, 'Konjunktiv II of the past'), (8, 'Passive Präteritum and lassen'), (9, 'n-declension, man/jemand, word building'), (10, 'Word order'), (11, 'Articles, possessives, pronouns'), (12, 'Reflexive verbs'), (13, 'Verbs with prepositions'), (14, 'Participle I and II as adjective'), (15, 'Genitive'), (16, 'Relative clauses 2'), (17, 'Fixed phrases'), (18, 'Numbers, dates, times'), (1, 'Pronunciation')]
-LK2=[(n,'N%d'%n) for n in range(2,19)]+[(1,'N1')]
+LK2=[(2, 'Imperative'), (3, 'Präteritum of regular verbs'), (4, 'Future and werden'), (5, 'um … zu / damit'), (6, 'Two-part connectors'), (7, 'Konjunktiv II of the past'), (8, 'Passive Präteritum and lassen'), (9, 'n-declension, man/jemand, word building'), (10, 'Word order'), (11, 'Articles, possessives, pronouns'), (12, 'Reflexive verbs'), (13, 'Verbs with prepositions'), (14, 'Participle I and II as adjective'), (15, 'Genitive'), (16, 'Relative clauses 3'), (17, 'Fixed phrases'), (18, 'Numbers, dates, times'), (1, 'Pronunciation')]
 def L(t,h,k=''): return {'t':t,'h':h,'k':k}
 days=[]
+
+DT={1:'Starter 1: greetings and alphabet',2:'Starter 2',3:'Starter 3',4:'Starter 4',5:'Present tense',6:'sein and haben',7:'Questions and nominative',8:'Plural',9:'Clock time',12:'Accusative',13:'kein and nicht',14:'Modal verbs',15:'Separable verbs',19:'Dative',20:'Dative prepositions',21:'Personal pronouns',22:'Perfect tense',26:'Conjunctions (und, aber, denn)',27:'weil',28:'dass',29:'wenn',33:'Two-way prepositions',34:'stellen / legen',35:'Präteritum war / hatte',36:'Modal verbs in the Präteritum',37:'Komparativ and Superlativ',40:'Adjective endings',43:'Relative clauses',44:'Relative clauses 2',47:'deshalb / trotzdem',48:'obwohl',49:'Infinitive with zu',54:'Konjunktiv II (polite wishes)',55:'Indirect questions',61:'als / wenn',62:'während / bevor',63:'nachdem and Plusquamperfekt',68:'Passive',69:'Passive with modal verbs',70:'wegen / trotz'}
+ALLD=sorted(DT.items())
+MBOX=['satz','artikel','praep','verb','modal','perfekt','plusq','konj','passiv','adj','rel','konn','praepv','komp','neg','indir','zahl','gen','voc']
+TOPICS=['Arbeit','Wohnen','Gesundheit','Verkehr','Einkaufen','Bildung','Reisen','Freizeit','Behörden','Essen']
+def WORDS(i): return L('25 words of the day, topic: %s (with article, aloud) + 10 flip cards'%TOPICS[(i-1)%len(TOPICS)],'../Wortschatz/index.html','w')
 for i in range(1,29):
     T=[];goal=''
-    W=L('Learn 25 new words, say each aloud 3 times, review yesterday\'s','../Wortschatz/index.html','w')
+    W=WORDS(i)
     if i<=14:
-        ph='Phase 1 · All grammar (Tag 1-14)'
-        gs=[GR[2*(i-1)],GR[2*(i-1)+1]] if 2*(i-1)+1<len(GR) else []
+        ph='Phase 1 · All 40 grammar lessons (Tag 1-14)'
+        sz=[3]*12+[2,2];st0=sum(sz[:i-1]);gs=ALLD[st0:st0+sz[i-1]]
         T=[W]
         for n,ti in gs:
             f=day(n);T.append(L('Grammar: '+ti+' (read, then do the exercises)',('../%s/day.html'%f) if f else '../index.html#plan','g'))
-        if i>12: T.append(L('Sprachbausteine: gap-fill practice for the grammar of the last days','../Modelltests/index.html','m'))
+        T.append(L('Merk-Muster: boxes %s'%', '.join(MBOX[(i-1)*19//14:(i)*19//14] or [MBOX[-1]]),'../Merken/index.html#%s'%MBOX[min((i-1)*19//14,18)],'g'))
+        if i>=12: T.append(L('Sprachbausteine: gap-fill practice for the grammar of the last days','../Modelltests/index.html','m'))
         r=i%4
         if i<=3:
             T.append(L('Sprechen Teil 1: learn all 7 points as full sentences','../Sprechen/index.html#teil1','s'));T.append(L('Schreiben basics: greetings, closings, du and Sie','../Schreiben/index.html#grundlagen','s'));goal='Teil 1 and email basics.'
@@ -47,12 +53,16 @@ for i in range(1,29):
         elif c==1: T.append(L('Sprechen Teil 2 and Teil 3, one task each, aloud','../Sprechen/index.html#teil2','s'));goal='Teil 2 and 3.'
         else: T.append(L('Lesen and Hören: one Playground round each','%slesen'%PG,'p'));goal='Lesen and Hören.'
     else:
-        ph='Phase 3 · Mock tests (Tag 24-28)';mt=i-23
-        T=[L('Mock test %d: Lesen, Sprachbausteine, Hören (timed, ~110 min)'%mt,'../Modelltests/mock-test-%02d/index.html'%mt,'m'),
-           L('Write the Schreiben task in 30 minutes','../Modelltests/mock-test-%02d/index.html'%mt,'m'),
-           L('Mark every mistake, write the rule next to it','../Modelltests/index.html','g'),
-           L('Speak Teil 1, 2 and 3 aloud (record, listen once)','../Sprechen/index.html','s')]
-        goal='Mock test %d with score.'%mt
+        ph='Phase 3 · Mock tests and exam skills (Tag 24-28)';mt={24:1,25:2,27:3,28:4}.get(i)
+        if i==26:
+            T=[WORDS(i),L('Official telc Übungstest 1 from your book: timed, note your score per part','../Modelltests/index.html','m'),L('Handwritten email, 30 minutes','../Schreiben/index.html#telc','s'),L('Mark every mistake and write the rule next to it','../Modelltests/index.html','g')];goal='Official test with scores.'
+        else:
+            T=[WORDS(i),L('Mock test %d: Lesen, Sprachbausteine, Hören (timed, ~110 min), then copy answers onto an answer sheet (Antwortbogen)'%mt,'../Modelltests/mock-test-%02d/index.html'%mt,'m'),
+               L('Write the Schreiben task BY HAND in 30 minutes','../Modelltests/mock-test-%02d/index.html'%mt,'m'),
+               L('Mark every mistake, write the rule next to it','../Modelltests/index.html','g')]
+            goal='Mock test %d with score.'%mt
+            if i==27: T.append(L('Speaking simulation with a real partner: 20 minutes preparation, then Teil 1, 2, 3 timed (15 minutes)','../Sprechen/index.html','s'))
+            else: T.append(L('Speak Teil 1, 2 and 3 aloud (record, listen once)','../Sprechen/index.html','s'))
     days.append({'n':i,'ph':ph,'goal':goal,'t':T})
 PH={}
 rows=[]
@@ -76,9 +86,9 @@ main{max-width:820px;margin:0 auto;padding:6px 14px 90px}.info{background:#fff;b
 .day header{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}.dt{color:var(--mut);font-size:.85rem}.gl{color:var(--g);font-size:.88rem;margin-left:auto}
 .day ul{list-style:none;margin:0;padding:0}.day li{padding:5px 0;border-top:1px dashed var(--line)}.day label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}.go{font-weight:700;color:#1d4f7a;white-space:nowrap}
-</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>28-Tage-Plan</h1><p class="sub">All B1 content in 28 days · about 4 hours a day · the remaining days before the exam are for repeating and mock tests</p></div></header>
+</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>28-Tage-Plan</h1><p class="sub">All B1 content in 28 days · about 4 to 5 hours a day · the remaining days before the exam are for repeating and mock tests</p></div></header>
 <div class="ctl"><div class="w"><label>Start: <input type="date" id="st"></label><span id="cd"></span><div class="pb"><i id="bar"></i></div><b id="pc">0 %</b></div></div>
-<main><div class="info"><b>How to use it</b><ul><li>Each day has 4 to 5 tasks, about 4 hours in total. Tick them when done; your progress stays on this device.</li>
+<main><div class="info"><b>How to use it</b><ul><li>Each day has 4 to 5 tasks, about 4 to 5 hours in total. Tick them when done; your progress stays on this device.</li>
 <li>Set your start date above. Today's day gets a yellow frame. If you miss a day, do not stack two days: finish the unticked tasks first.</li>
 <li>Priority if time is short: Schreiben (45 points) and Sprechen (the oral part is a separate pass), then Sprachbausteine and Hören.</li>
 <li>After Tag 28: redo mock tests 6 and 7, repeat your weakest parts, and read the Plan45 final days. Nobody can promise a pass, but this covers every exam part and all grammar topics on the site.</li><li>Speak every day. Say answers and phrases aloud, not only in your head.</li></ul></div>

@@ -12,32 +12,43 @@ GR=[(5,'Present tense'),(6,'sein and haben'),(7,'Questions and nominative'),(12,
 (28,'dass'),(29,'wenn'),(35,'Präteritum war/hatte'),(33,'Two-way prepositions'),(40,'Adjective endings'),(43,'Relative clauses'),
 (47,'deshalb / trotzdem'),(49,'Infinitive with zu'),(54,'Konjunktiv II (polite wishes)'),(61,'als / wenn'),(68,'Passive'),(70,'wegen / trotz')]
 LK_OLD=[(2,'Imperative'),(10,'Word order'),(11,'Articles and pronouns'),(12,'Reflexive verbs'),(13,'Verbs with prepositions'),(5,'um … zu / damit'),(6,'Two-part connectors'),(16,'Relative clauses 2'),(17,'Fixed phrases'),(18,'Numbers, dates, times'),(3,'Präteritum')]
-LK2=[(2, 'Imperative'), (3, 'Präteritum of regular verbs'), (4, 'Future and werden'), (5, 'um … zu / damit'), (6, 'Two-part connectors'), (7, 'Konjunktiv II of the past'), (8, 'Passive Präteritum and lassen'), (9, 'n-declension, man/jemand, word building'), (10, 'Word order'), (11, 'Articles, possessives, pronouns'), (12, 'Reflexive verbs'), (13, 'Verbs with prepositions'), (14, 'Participle I and II as adjective'), (15, 'Genitive'), (16, 'Relative clauses 2'), (17, 'Fixed phrases'), (18, 'Numbers, dates, times'), (1, 'Pronunciation')]
-LK2=[(n,'N%d'%n) for n in range(2,19)]+[(1,'N1')]
+LK2=[(2, 'Imperative'), (3, 'Präteritum of regular verbs'), (4, 'Future and werden'), (5, 'um … zu / damit'), (6, 'Two-part connectors'), (7, 'Konjunktiv II of the past'), (8, 'Passive Präteritum and lassen'), (9, 'n-declension, man/jemand, word building'), (10, 'Word order'), (11, 'Articles, possessives, pronouns'), (12, 'Reflexive verbs'), (13, 'Verbs with prepositions'), (14, 'Participle I and II as adjective'), (15, 'Genitive'), (16, 'Relative clauses 3'), (17, 'Fixed phrases'), (18, 'Numbers, dates, times'), (1, 'Pronunciation')]
 def L(t,h,k=''): return {'t':t,'h':h,'k':k}
 days=[]
+
+DT={1:'Starter 1: greetings and alphabet',2:'Starter 2',3:'Starter 3',4:'Starter 4',5:'Present tense',6:'sein and haben',7:'Questions and nominative',8:'Plural',9:'Clock time',12:'Accusative',13:'kein and nicht',14:'Modal verbs',15:'Separable verbs',19:'Dative',20:'Dative prepositions',21:'Personal pronouns',22:'Perfect tense',26:'Conjunctions (und, aber, denn)',27:'weil',28:'dass',29:'wenn',33:'Two-way prepositions',34:'stellen / legen',35:'Präteritum war / hatte',36:'Modal verbs in the Präteritum',37:'Komparativ and Superlativ',40:'Adjective endings',43:'Relative clauses',44:'Relative clauses 2',47:'deshalb / trotzdem',48:'obwohl',49:'Infinitive with zu',54:'Konjunktiv II (polite wishes)',55:'Indirect questions',61:'als / wenn',62:'während / bevor',63:'nachdem and Plusquamperfekt',68:'Passive',69:'Passive with modal verbs',70:'wegen / trotz'}
+ALLD=sorted(DT.items())
+MBOX=['satz','artikel','praep','verb','modal','perfekt','plusq','konj','passiv','adj','rel','konn','praepv','komp','neg','indir','zahl','gen','voc']
+TOPICS=['Arbeit','Wohnen','Gesundheit','Verkehr','Einkaufen','Bildung','Reisen','Freizeit','Behörden','Essen']
+def WORDS(i): return L('25 words of the day, topic: %s (with article, aloud) + 10 flip cards'%TOPICS[(i-1)%len(TOPICS)],'../Wortschatz/index.html','w')
 MK={1:'satz',2:'artikel',3:'praep',4:'verb',5:'modal',6:'perfekt',7:'konj',8:'passiv'}
 BOX=['satz','artikel','praep','verb','modal','perfekt','konj','passiv','adj','rel','konn','praepv']
 for i in range(1,16):
     T=[];goal=''
-    T.append(L('25 new words (aloud, with article) + 10 flip cards','../Merken/index.html#cards','w'))
+    T.append(WORDS(i))
     if i<=8:
-        ph='Phase 1 · All 24 grammar topics, 3 a day (Tag 1-8)'
-        gs=GR[3*(i-1):3*(i-1)+3]
-        for n,ti in gs:
-            f=day(n);T.append(L('Grammar: '+ti+' (read the lesson, do the exercises, 20 min)',('../%s/day.html'%f) if f else '../index.html#plan','g'))
-        T.append(L('Merk-Muster: read and say the box for today\'s topics','../Merken/index.html#%s'%BOX[min(i-1,11)],'g'))
+        ph='Phase 1 · All 40 grammar lessons, 5 a day (Tag 1-8)'
+        for n,ti in ALLD[5*(i-1):5*i]:
+            f=day(n);T.append(L('Grammar %d: %s (read the lesson, do the exercises, ~15 min)'%(n,ti),('../%s/day.html'%f) if f else '../index.html#plan','g'))
+        T.append(L('Merk-Muster: read and say the boxes %s and %s'%(MBOX[2*(i-1)],MBOX[2*(i-1)+1]),'../Merken/index.html#%s'%MBOX[2*(i-1)],'g'))
     elif i<=12:
         ph='Phase 2 · All 18 extra lessons (Tag 9-12)'
         k=i-9;cnt=[5,5,4,4];st=sum(cnt[:k]);ns=LK2[st:st+cnt[k]]
         for n,ti in ns: T.append(L('Extra lesson N%d: %s (read, 15 min)'%(n,ti),'../Lektionen/N%d.html'%n,'g'))
-        T.append(L('Merk-Muster: boxes %s'%(['9 and 10','11 and 12','13','14'][k]),'../Merken/index.html#%s'%(['adj','konn','gen','voc'][k]),'g'))
-    elif i<=14:
-        ph='Phase 3 · Mock tests (Tag 13-14)';mt=i-12
-        T=[L('25 new words + 10 flip cards (short)','../Merken/index.html#cards','w'),
-           L('Mock test %d: Lesen, Sprachbausteine, Hören (timed, ~110 min)'%mt,'../Modelltests/mock-test-%02d/index.html'%mt,'m'),
-           L('Write the Schreiben task in 30 minutes','../Modelltests/mock-test-%02d/index.html'%mt,'m'),
+        T.append(L('Merk-Muster: %s'%(['boxes zahl and gen','box voc (vocabulary method)','all boxes quickly, then 20 flip cards','all boxes you got wrong'][k]),'../Merken/index.html#%s'%(['zahl','gen','voc','cards'][k]),'g'))
+    elif i==13:
+        ph='Phase 3 · Mock tests and exam skills (Tag 13-14)'
+        T=[WORDS(i),L('Mock test 1: Lesen, Sprachbausteine, Hören (timed). Copy your answers onto an answer sheet at the end (Antwortbogen) and note how long that takes','../Modelltests/mock-test-01/index.html','m'),
+           L('Write the Schreiben task BY HAND in 30 minutes (the exam is on paper)','../Modelltests/mock-test-01/index.html','m'),
            L('Mark every mistake and write the rule next to it','../Modelltests/index.html','g')]
+        goal='Mock 1, handwriting, answer sheet.'
+    elif i==14:
+        ph='Phase 3 · Mock tests and exam skills (Tag 13-14)'
+        T=[WORDS(i),L('Official telc Übungstest 1 from your book (or mock test 2): timed, write down your score per part','../Modelltests/mock-test-02/index.html','m'),
+           L('Handwritten email #2, 30 minutes','../Schreiben/index.html#telc','s'),
+           L('Speaking simulation with a real partner: 20 minutes preparation, then Teil 1, 2 and 3 timed (15 minutes)','../Sprechen/index.html','s'),
+           L('Mark every mistake and write the rule next to it','../Modelltests/index.html','g')]
+        goal='Official test, partner speaking.'
     else:
         ph='Phase 4 · Final (Tag 15)'
         T=[L('Repeat the email templates and connectors','../Schreiben/index.html#vergleich','s'),L('Say Teil 1, 2 and 3 phrases aloud','../Sprechen/index.html#telc','s'),L('10 flip cards and your mistake notes','../Merken/index.html#cards','g'),L('Exam-day checklist, documents, early bed','../index.html#guide','g')]
@@ -53,8 +64,6 @@ for i in range(1,16):
         T.append(L(P[0],P[1],P[2]))
         T.append(L('Sprachbausteine: 10 gaps, check each answer' if i%2==0 else 'Schreiben or Sprechen: repeat yesterday\'s task better','../Modelltests/index.html' if i%2==0 else '../Schreiben/index.html#telc','m'))
         goal=goal or P[3]
-    elif i<=14:
-        T.append(L('Speak Teil 1, 2 and 3 aloud (record, listen once)','../Sprechen/index.html','s'));goal='Mock test %d with score.'%(i-12)
     days.append({'n':i,'ph':ph,'goal':goal,'t':T})
 PH={}
 rows=[]
@@ -78,12 +87,12 @@ main{max-width:820px;margin:0 auto;padding:6px 14px 90px}.info{background:#fff;b
 .day header{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}.dt{color:var(--mut);font-size:.85rem}.gl{color:var(--g);font-size:.88rem;margin-left:auto}
 .day ul{list-style:none;margin:0;padding:0}.day li{padding:5px 0;border-top:1px dashed var(--line)}.day label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}.go{font-weight:700;color:#1d4f7a;white-space:nowrap}
-</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>15-Tage-Plan</h1><p class="sub">Every B1 topic in 15 days · about 5 to 6 hours a day · skim-level coverage, then mock tests</p></div></header>
+</style></head><body><header class="top"><div class="w"><a href="../index.html">← Übersicht</a><h1>15-Tage-Plan</h1><p class="sub">Every B1 topic in 15 days · about 6 hours a day · skim-level coverage, then mock tests</p></div></header>
 <div class="ctl"><div class="w"><label>Start: <input type="date" id="st"></label><span id="cd"></span><div class="pb"><i id="bar"></i></div><b id="pc">0 %</b></div></div>
 <main><div class="info"><b>How to use it</b><ul><li>Each day has 5 to 7 tasks, about 5 to 6 hours in total. Tick them when done; your progress stays on this device.</li>
 <li>Set your start date above. Today's day gets a yellow frame. If you miss a day, do not stack two days: finish the unticked tasks first.</li>
 <li>Priority if time is short: Schreiben (45 points) and Sprechen (the oral part is a separate pass), then Sprachbausteine and Hören.</li>
-<li>Honest note: 42 lessons and 5 exam parts in 15 days is a sprint from the basics. You get every topic once, not mastery. If a day runs over, finish the exam-part tasks (Sprechen, Schreiben) first and skim the lesson.</li><li>Speak every day. Say answers and phrases aloud, not only in your head.</li></ul></div>
+<li>Honest note: 58 lessons (all 40 grammar lessons and 18 extra lessons) and all 5 exam parts in 15 days is a sprint from the basics. You get every topic once, not mastery. If a day runs over, finish the exam-part tasks (Sprechen, Schreiben) first and skim the lesson.</li><li>Speak every day. Say answers and phrases aloud, not only in your head.</li></ul></div>
 @@ROWS@@</main><script>
 const K='plan45:',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const g=(k,d)=>{try{return JSON.parse(localStorage.getItem(K+k))??d}catch(e){return d}},s=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};

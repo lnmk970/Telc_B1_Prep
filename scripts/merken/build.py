@@ -31,7 +31,8 @@ TOP=[
   ('ALWAYS Dativ: aus, außer, bei, mit, nach, seit, von, zu (also gegenüber).','Ich fahre mit dem Bus zur Arbeit. · Seit einem Jahr.'),
   ('Two-way (an, auf, hinter, in, neben, über, unter, vor, zwischen): movement = WOHIN? Akkusativ; place = WO? Dativ.','Ich gehe in die Küche. · Ich bin in der Küche.'),
   ('Genitiv: wegen, trotz, während, statt.','Wegen des Regens bleibe ich zu Hause.'),
-  ('Short forms: im, am, zum, zur, beim, vom, ins, ans.','Ich gehe zum Arzt. · Wir sind im Büro.')],
+  ('Short forms: im, am, zum, zur, beim, vom, ins, ans.','Ich gehe zum Arzt. · Wir sind im Büro.'),
+  ('Wohin? stellen, legen, setzen, hängen + Akkusativ. Wo? stehen, liegen, sitzen, hängen + Dativ.','Ich stelle die Flasche auf den Tisch. · Die Flasche steht auf dem Tisch.')],
  'Chant: "durch, für, gegen, ohne, um" (Akk). "aus, bei, mit, nach, seit, von, zu" (Dat). Wechsel: ask Wohin? → Akk, Wo? → Dat.','../Lektionen/N11.html'),
 ('verb','4 · Verb forms: present tense and the three important irregulars',
  [('Endings: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.','ich lerne, du lernst, er lernt'),
@@ -48,7 +49,8 @@ TOP=[
   ('dürfen (darf): may. "nicht dürfen" = forbidden.','Hier darf man nicht rauchen.'),
   ('wollen (will): want to. möchten: would like (polite).','Ich möchte einen Kaffee.'),
   ('sollen (soll): should (someone told me).','Ich soll zum Arzt gehen.'),
-  ('Position: modal 2, infinitive at the end.','Ich muss heute Deutsch lernen.')],
+  ('Position: modal 2, infinitive at the end.','Ich muss heute Deutsch lernen.'),
+  ('Past (Präteritum): konnte, musste, wollte, sollte, durfte (ich and er are equal, no umlaut).','Ich musste gestern arbeiten.')],
  'müssen nicht ≠ dürfen nicht. "Nicht müssen" = not necessary; "nicht dürfen" = not allowed.','../D14_2026-11-25_Wed_W2-Modalverben-Einladung/day.html'),
 ('perfekt','6 · Perfekt: haben or sein, plus Partizip II',
  [('Most verbs use haben: ich habe gemacht.','Ich habe Deutsch gelernt.'),
@@ -90,6 +92,7 @@ TOP=[
   ('Position 1, verb second: deshalb, deswegen, darum, trotzdem, dann, danach, außerdem.','Es regnet, trotzdem gehe ich.'),
   ('Verb at the END: weil, dass, wenn, obwohl, als, ob, damit, bevor, nachdem, während, falls.','Ich gehe, obwohl es regnet.'),
   ('als = once in the past; wenn = repeated or present/future.','Als ich klein war… · Wenn ich Zeit habe…'),
+  ('obwohl = although (contrast, verb at the end).','Ich gehe, obwohl es regnet.'),
   ('um … zu + infinitive (purpose, same subject); damit (different subjects).','Ich lerne, um zu arbeiten.')],
  'Three boxes: [0: und aber oder denn sondern] [1: deshalb trotzdem außerdem] [END: weil dass wenn obwohl als ob damit].','../Schreiben/index.html#konnektoren'),
 ('praepv','12 · Verbs with prepositions: learn as pairs',
@@ -97,6 +100,39 @@ TOP=[
   ('teilnehmen an + Dat · träumen von + Dat · Angst haben vor + Dat · sprechen mit + Dat','Ich nehme an dem Kurs teil.'),
   ('Question: Worauf? Wofür? Woran? · Answer: darauf, dafür, daran.','Worauf wartest du? Auf den Bus. → Ich warte darauf.')],
  'Learn the verb together with its preposition and a person-object sentence, never alone.','../Lektionen/N13.html'),
+('plusq','13 · Past before past: Plusquamperfekt, nachdem, bevor, während',
+ [('Plusquamperfekt = hatte/war + Partizip II (the earlier action).','Ich hatte gegessen. · Er war schon gegangen.'),
+  ('nachdem + Plusquamperfekt in the subordinate clause; the main clause is Präteritum or Perfekt.','Nachdem ich gegessen hatte, bin ich gegangen.'),
+  ('bevor = before, während = while. Both send the verb to the end.','Bevor ich gehe, rufe ich an. · Während ich koche, höre ich Musik.'),
+  ('Do not mix up: nachdem = after (earlier action in Plusquamperfekt); seitdem = since then.','Seitdem ich hier wohne, lerne ich Deutsch.')],
+ 'The earlier action gets the earlier tense: first = hatte/war + Partizip II, then = Präteritum/Perfekt.','../D63_2027-01-13_Wed_W9-Nachdem-Reisebericht-Schreiben/day.html'),
+('komp','14 · Comparing: Komparativ and Superlativ',
+ [('Komparativ = adjective + -er, then als.','Berlin ist größer als Bonn.'),
+  ('Superlativ = am + adjective + -sten.','Das ist am schönsten.'),
+  ('Many one-syllable adjectives take an umlaut: alt, älter, am ältesten · groß, größer, am größten.','Mein Bruder ist älter als ich.'),
+  ('Irregular: gut, besser, am besten · viel, mehr, am meisten · gern, lieber, am liebsten · hoch, höher, am höchsten.','Ich trinke lieber Tee als Kaffee.'),
+  ('Equal: so … wie / genauso … wie.','Er ist so groß wie ich.'),
+  ('Before a noun the adjective takes the normal ending.','das größere Zimmer · der schönste Tag')],
+ 'Just add -er and am -sten; remember the 4 irregular ones (besser, mehr, lieber, höher).','../D37_2026-12-18_Fri_W5-Komparativ-Sprachbausteine/day.html'),
+('neg','15 · Negation: nicht, kein and friends',
+ [('kein replaces ein or no article: negates a noun.','Ich habe kein Auto. · Ich trinke keinen Kaffee.'),
+  ('nicht negates verbs, adjectives, adverbs and definite nouns. It usually goes to the end, or before the word it negates.','Ich komme nicht. · Das ist nicht gut. · Ich mag den Film nicht.'),
+  ('Useful pairs: noch nicht, nicht mehr, kein … mehr, nie, niemand, nichts.','Ich habe noch keinen Termin. · Er arbeitet nicht mehr hier.'),
+  ('Answer a negative question with "Doch!" if you mean yes.','Kommst du nicht mit? – Doch!')],
+ 'ein-word → kein; everything else → nicht. Ask: is there an ein-word or no article before the noun?','../D13_2026-11-24_Tue_W2-kein-Einkaufen/day.html'),
+('indir','16 · Indirect questions',
+ [('W-question inside a sentence: the question word stays, the verb goes to the end.','Ich weiß nicht, wo er wohnt.'),
+  ('Yes/no question: use ob; verb at the end.','Können Sie mir sagen, ob der Zug pünktlich ist?'),
+  ('The first part of the sentence has normal word order; the comma separates.','Ich möchte wissen, wann der Kurs beginnt.'),
+  ('Polite starters: Wissen Sie, … / Können Sie mir sagen, … / Ich möchte wissen, …','Wissen Sie, wie spät es ist?')],
+ 'Embedded question = subordinate clause: question word (or ob) first, verb last.','../D55_2027-01-05_Tue_W8-Indirekte-Fragen-Hoeren-Teil-2/day.html'),
+('zahl','17 · Numbers, dates, clock time, plural',
+ [('Formal time: 14.30 = vierzehn Uhr dreißig. Everyday: halb drei (2:30), Viertel nach/vor drei, zehn vor drei.','Der Zug fährt um halb drei.'),
+  ('Dates: am + ordinal in -ten; 1st = ersten, 3rd = dritten, 7th = siebten; from 20th -sten.','Am dritten Mai · Am zwanzigsten Juni'),
+  ('Years: 2027 = zweitausendsiebenundzwanzig. Months: im Januar. Days: am Montag.','Im Januar · Am Freitag'),
+  ('Plural patterns: -e, -er (+ umlaut), -(e)n, -s, no change; most feminine nouns take -(e)n.','der Tag, die Tage · das Kind, die Kinder · die Frau, die Frauen'),
+  ('Phone numbers and prices are read in pairs or digits: 5,50 € = fünf Euro fünfzig.','Das kostet fünf Euro fünfzig.')],
+ 'Say numbers aloud every day (price, date, time of your next appointment).','../Lektionen/N18.html'),
 ]
 GEN=[('die','-ung, -heit, -keit, -schaft, -ion, -tät, -ur, -ik, -ie, and most nouns ending in -e','die Zeitung, die Freiheit, die Möglichkeit, die Station, die Universität, die Kultur, die Lampe'),
 ('der','-er (people and tools), -ling, -ismus, days, months, seasons, most weather','der Lehrer, der Frühling, der Montag, der Regen'),
@@ -142,6 +178,14 @@ CARDS=[
 ('Stem changes in du/er?','e→i (isst), e→ie (sieht), a→ä (fährt).'),
 ('Which question word asks for a person in the Akkusativ?','Wen? (Wen siehst du?)'),
 ('Pronominaladverb: "Ich warte auf den Bus." → ?','Ich warte darauf. Question: Worauf wartest du?'),
+('Plusquamperfekt formula?','hatte/war + Partizip II (Nachdem ich gegessen hatte, …).'),
+('Komparativ of gut, viel, gern, hoch?','besser, mehr, lieber, höher (am besten, am meisten, am liebsten, am höchsten).'),
+('kein or nicht?','kein replaces ein/no article before a noun; nicht for everything else.'),
+('Word order in an indirect question?','Question word (or ob) first, verb at the end: Ich weiß nicht, wo er wohnt.'),
+('How do you say 14:30 in the afternoon?','vierzehn Uhr dreißig (formal) or halb drei (everyday).'),
+('Date: 3 May?','am dritten Mai (ordinal -ten up to 19, -sten from 20).'),
+('stellen/legen or stehen/liegen?','stellen/legen = Wohin? Akkusativ; stehen/liegen = Wo? Dativ.'),
+('Präteritum of müssen and können?','ich musste, ich konnte (er = ich form).'),
 ('Why is Teil 1 easy?','The seven points are always the same: Name, Herkunft, Wohnort, Sprachen, Beruf, Hobbys, Familie.'),
 ('Order of the 4 telc Leitpunkte in an email?','Answer them in the same order, one short paragraph each, with greeting and closing.'),
 ]
@@ -150,7 +194,7 @@ def card(t):
     r=''.join('<li><span class="rl">%s</span><span class="ex">%s</span></li>'%(e(a),art(e(b))) for a,b in rules)
     return '<section class="top" id="%s"><h2>%s</h2><ul class="rules">%s</ul><p class="trick"><b>Memory trick:</b> %s</p><p class="lk"><a href="%s">Open the full lesson</a></p></section>'%(i,e(ti),r,e(trick),e(lk))
 gen='<section class="top" id="gen"><h2>13 · Noun gender and plurals</h2><ul class="rules">'+''.join('<li><span class="rl"><b class="%s">%s</b>: %s</span><span class="ex">%s</span></li>'%({'die':'f','der':'m','das':'n'}[a],a,e(b),e(c)) for a,b,c in GEN)+'<li><span class="rl">Plural patterns: -e, -er (with umlaut), -(e)n (most feminine nouns), -s (foreign words), no change (-er, -el nouns).</span><span class="ex">die Tage, die Kinder, die Frauen, die Autos, die Lehrer</span></li></ul><p class="trick"><b>Memory trick:</b> Do not learn gender rules by heart alone. Colour every new noun (der blue, die red, das green) and the colour memory does the rest.</p></section>'
-voc='<section class="top" id="voc"><h2>14 · Vocabulary: how to remember</h2><ul class="rules">'+''.join('<li><span class="rl"><b>%s</b></span><span class="ex">%s</span></li>'%(e(a),art(e(b))) for a,b in VOC)+'</ul><p class="lk"><a href="../Wortschatz/index.html">Open the Wortschatz page</a> · <a href="../Geschichten/index.html">Open the Geschichten</a></p></section>'
+voc='<section class="top" id="voc"><h2>19 · Vocabulary: how to remember</h2><ul class="rules">'+''.join('<li><span class="rl"><b>%s</b></span><span class="ex">%s</span></li>'%(e(a),art(e(b))) for a,b in VOC)+'</ul><p class="lk"><a href="../Wortschatz/index.html">Open the Wortschatz page</a> · <a href="../Geschichten/index.html">Open the Geschichten</a></p></section>'
 loop='''<section class="top" id="loop"><h2>The daily 15-minute loop</h2><ol class="rules loop"><li><span class="rl"><b>3 min · Cards.</b> Do 10 flip cards below. Wrong ones come back.</span></li><li><span class="rl"><b>4 min · Vocabulary.</b> 10 new words in sentences, 10 old words cover-and-say.</span></li><li><span class="rl"><b>4 min · One pattern aloud.</b> Take one box above, say its sentences aloud, then make 2 new sentences about your life.</span></li><li><span class="rl"><b>4 min · One writing line.</b> Write 3 sentences using today's pattern. Next day, correct them with the rule.</span></li></ol></section>'''
 PAGE='''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Merk-Muster · telc B1</title><link rel="icon" type="image/png" href="../icon-192.png"><style>
@@ -186,7 +230,7 @@ document.getElementById('ok').onclick=()=>{if(cur===undefined)return;const l=lvl
 document.getElementById('no').onclick=()=>{if(cur===undefined)return;st['l'+cur]=0;st[cur]=0;q.push(cur);save();next()};
 build();next();
 </script></body></html>'''
-nav=''.join('<a href="#%s">%s</a>'%(t[0],t[1].split(' · ')[0]) for t in TOP)+'<a href="#gen">13</a><a href="#voc">14 Words</a>'
+nav=''.join('<a href="#%s">%s</a>'%(t[0],t[1].split(' · ')[0]) for t in TOP)+'<a href="#gen">18</a><a href="#voc">19 Words</a>'
 tops=''.join(card(t) for t in TOP)+gen+voc
 out=PAGE.replace('@@NAV@@',nav).replace('@@LOOP@@',loop).replace('@@TOPS@@',tops).replace('@@CARDS@@',json.dumps(CARDS,ensure_ascii=False))
 os.makedirs(os.path.join(D,'Merken'),exist_ok=True)
