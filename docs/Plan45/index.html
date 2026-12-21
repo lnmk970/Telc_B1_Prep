@@ -33,4 +33,4 @@ function upd(){const b=$$('input[type=checkbox]');let c=0;b.forEach(x=>{x.checke
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k){if(e.target.checked)done[e.target.dataset.k]=1;else delete done[e.target.dataset.k];s('done',done);upd()}});
 $('#st').onchange=()=>{s('start',$('#st').value);upd()};upd();
 const t=document.querySelector('.day.today');if(t)t.scrollIntoView({block:'center'});
-</script></body></html>
+</script><!--toc--><script src="../toc.js" defer></script></body></html>

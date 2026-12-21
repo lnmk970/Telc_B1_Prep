@@ -83,4 +83,4 @@ document.querySelectorAll('#af .pill').forEach(b=>b.onclick=()=>{const on=b.getA
 $('#th').onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('wsTheme',n)}catch(e){}$('meta[name=theme-color]').content=n==='dark'?'#0a1020':'#0f1a35'};
 try{const q0=new URLSearchParams(location.search).get('q');if(q0)$('#q').value=q0}catch(e){}
 filt();
-</script></body></html>
+</script><!--toc--><script src="../toc.js" defer></script></body></html>
