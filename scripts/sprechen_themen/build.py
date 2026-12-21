@@ -17,7 +17,7 @@ QUICK = QUICK + QUICK2
 T3A = T3A + T3C
 T3S = T3S + T3S2
 
-OUT = os.path.join(HERE, '..', '..', 'docs', 'Sprechen', 'themen')
+OUT = os.path.join(HERE, '..', 'sprechen_merge', 'parts')
 e = html.escape
 
 def mk(s):
@@ -147,14 +147,14 @@ def build():
     h = ['<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          '<title>Sprechen Themen – Teil 1, 2, 3 | telc B1</title><style>%s</style></head><body>' % CSS]
     h.append('<header><div class="wrap"><a href="../">&larr; Sprechen</a><h1>Sprechen: alle Themen</h1><p class="sub">Teil 1 mit deinen Daten · Teil 2 Meinungen · Teil 3 Planen zu zweit · {{}}</p></div></header>'.replace('{{}}', 'Satzbausteine markiert'))
-    h.append('<div class="bar"><div class="wrap"><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#teil3">Teil 3</a><span class="sp"></span><button id="bEn">Englisch: an</button><button id="bAll">Alle aufklappen</button></div></div>')
+    h.append('<div class="bar"><div class="wrap"><a href="#th1">Teil 1</a><a href="#th2">Teil 2</a><a href="#th3">Teil 3</a><span class="sp"></span><button id="bEn">Englisch: an</button><button id="bAll">Alle aufklappen</button></div></div>')
     h.append('<main>')
     h.append('<div class="card"><b>So benutzt du die Seite</b><ul><li>Choose a Teil, search for a topic or pick a category and open the card.</li><li>Read the German aloud 3 times. The <u class="re">marked phrases</u> are the ones you can reuse in every topic.</li><li>Tick “geübt” when you can say it almost without reading.</li></ul>'
              '<div class="note"><b>Wichtig:</b> The topic lists come from public telc practice collections (topic names only, texts are my own). The real exam may bring other topics, so learn the <b>structure</b>, not the sentences by heart. The experiences in the model answers are examples built from your Geschichten; if something is not true for you, change it. Your German has not been checked by a German teacher yet.</div></div>')
     h.append('<div class="tool"><input id="q" type="search" placeholder="Thema suchen / search a topic (z. B. Umwelt, Konzert, Hochzeit)"><div class="cnt" id="cnt"></div></div>')
 
     # Teil 1
-    h.append('<section id="teil1"><h2>Teil 1 · Einander kennenlernen <small>about 3 min · 15 points</small></h2>')
+    h.append('<section id="th1"><h2>Teil 1 · Einander kennenlernen <small>about 3 min · 15 points</small></h2>')
     for ti, tx in T1_INTRO:
         h.append('<div class="card"><b>%s</b><div>%s</div></div>' % (e(ti), e(tx)))
     h.append('<p class="cnt">%d topics with your own data (Geschichten S01–S06)</p>' % len(T1))
@@ -164,7 +164,7 @@ def build():
     h.append('<div class="tip">' + '<br>'.join(e(x) for x in T1_TIPS) + '</div></section>')
 
     # Teil 2
-    h.append('<section id="teil2"><h2>Teil 2 · Über ein Thema sprechen <small>about 6 min · 30 points</small></h2>')
+    h.append('<section id="th2"><h2>Teil 2 · Über ein Thema sprechen <small>about 6 min · 30 points</small></h2>')
     h.append('<div class="card"><b>Official format</b><div class="en" style="display:block">You and your partner each get a different short text (about 55–65 words) with the opinion of a named person on the same topic. You prepare 20 minutes (together with Teil 3). You report your text, give your opinion, tell your experience, react to your partner and ask questions.</div>'
              '<div class="tip"><b>Reihenfolge:</b> 1 Bericht · 2 Meinung + Grund · 3 Erfahrung (auch Heimat) · 4 Reaktion · 5 Frage an den Partner</div></div>')
     h.append('<h3>Satzbausteine für alle Themen <small>(frequent sentences)</small></h3>' + phr_table(T2_PHR))
@@ -179,7 +179,7 @@ def build():
     h.append('</section>')
 
     # Teil 3
-    h.append('<section id="teil3"><h2>Teil 3 · Gemeinsam etwas planen <small>about 6 min · 30 points</small></h2>')
+    h.append('<section id="th3"><h2>Teil 3 · Gemeinsam etwas planen <small>about 6 min · 30 points</small></h2>')
     h.append('<div class="card"><b>Official format</b><div class="en" style="display:block">You and your partner get the same situation card with 3–4 points (for example: where, when, who brings what). You plan the event together, like a real conversation between two people. You use “du”. Everybody must speak about equally.</div></div>')
     h.append('<h3>Der Ablauf: Vorschlagen · Reagieren · Aufteilen · Abschluss</h3>')
     h.append('<table><tr><th>Step</th><th>What to do</th><th>Frequent sentences</th></tr>' + ''.join(
@@ -213,7 +213,7 @@ f();
 })();
 </script></body></html>''')
     os.makedirs(OUT, exist_ok=True)
-    p = os.path.join(OUT, 'index.html')
+    p = os.path.join(OUT, 'themen.html')
     open(p, 'w', encoding='utf-8').write('\n'.join(h))
     print('written', p, 'T1', len(T1), 'T2', n2, 'T3', n3)
 

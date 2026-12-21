@@ -156,7 +156,7 @@ SECS = (
     block('sprachbausteine', 'Sprachbausteine', 'Grammar and vocabulary in context', '30 points · 2 parts of 10 gaps · about 15 minutes', SB, SB_TRAPS,
           [('Zur Sprachbausteine-Seite', 'Sprachbausteine/index.html', False), ('Teil 1 Übung', 'Sprachbausteine/index.html#teil1', True), ('Teil 2 Übung', 'Sprachbausteine/index.html#teil2', True), ('Merk-Muster', 'Merken/index.html', True)]) +
     block('sprechen', 'Sprechen', 'Speaking', '75 points · about 15 minutes · with a partner', SPRECHEN, SPRECHEN_TRAPS,
-          [('Sprechen-Vorlagen', 'Sprechen/index.html', False), ('telc-Teil', 'Sprechen/index.html#telc', True), ('Zusatzlektionen', 'Lektionen/index.html', True)],
+          [('Sprechen: Vorlagen', 'Sprechen/index.html#vorlagen', False), ('Sprechen: alle Themen', 'Sprechen/index.html#themen', False), ('telc-Teil', 'Sprechen/index.html#telc', True), ('Zusatzlektionen', 'Lektionen/index.html', True)],
           '<p class="tip en"><b>Practice:</b> record yourself for one minute on a topic each day. Listen once, correct two mistakes, and say it again.</p>')
 )
 

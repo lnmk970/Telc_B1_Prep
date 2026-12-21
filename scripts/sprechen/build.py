@@ -6,7 +6,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'schreiben
 from common import CSS as CSS0
 from data import *
 from data_extra import T2_VORTRAG, T3_EXTRA
-OUT = os.path.join(HERE, '..', '..', 'docs', 'Sprechen'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(HERE, '..', 'sprechen_merge', 'parts'); os.makedirs(OUT, exist_ok=True)
 e = html.escape
 def mk(s):
     s = e(s, quote=False)
@@ -148,5 +148,5 @@ function openHash(){var h=location.hash.slice(1);var d=h&&document.getElementByI
 addEventListener('hashchange',openHash);openHash()})();
 </script></body></html>
 ''' % dict(css=CSS + CSS_T, leg=LEG, ov=ov, t1=exam + t1, t2=t2, t3=t3)
-open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+open(os.path.join(OUT, 'vorlagen.html'), 'w', encoding='utf-8').write(page)
 print('built', len(page), 'bytes')
