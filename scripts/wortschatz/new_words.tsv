@@ -1,0 +1,688 @@
+n	M	Abendkurs	Abendkurse	evening course
+n	F	Abendschule	Abendschulen	evening school
+n	F	Abgabe	Abgaben	handing in, submission, levy
+n	M	Abholservice	Abholservices	pick-up service
+n	F	Abholung	Abholungen	pick-up, collection
+n	F	Abholzeit	Abholzeiten	pick-up time
+n	F	Abmahnung	Abmahnungen	formal warning
+n	N	Abo	Abos	subscription
+n	N	Abschiedsfest	Abschiedsfeste	farewell party
+n	F	Absprache	Absprachen	agreement, arrangement
+n	M	Abstellraum	Abstellräume	storage room
+n	M	Abteilungsleiter	Abteilungsleiter	head of department
+n	M	Ablauf	Abläufe	course, procedure, expiry
+n	F	Altersvorsorge	Altersvorsorgen	retirement provision
+n	F	Anfahrt	Anfahrten	journey there, directions
+n	M	Anfängerkurs	Anfängerkurse	beginners' course
+n	M	Anlass	Anlässe	occasion, reason
+n	N	Anmeldeformular	Anmeldeformulare	registration form
+n	F	Anmeldegebühr	Anmeldegebühren	registration fee
+n	N	Anschreiben	Anschreiben	cover letter
+n	M	Anwohner	Anwohner	resident (of a street or area)
+n	F	Anzahlung	Anzahlungen	down payment, deposit
+n	F	Arbeitsagentur	Arbeitsagenturen	employment agency
+n	F	Arbeitsstelle	Arbeitsstellen	job, workplace
+n	M	Arztbesuch	Arztbesuche	visit to the doctor
+n	M	Arzttermin	Arzttermine	doctor's appointment
+n	N	Audio	Audios	audio recording
+n	F	Audiodatei	Audiodateien	audio file
+n	M	Aufbau	Aufbauten	structure, set-up
+n	F	Aufgabenbewältigung	-	task completion (telc criterion)
+n	M	Augenarzt	Augenärzte	eye doctor
+n	F	Ausdrucksfähigkeit	-	ability to express oneself (telc criterion)
+n	F	Aushilfe	Aushilfen	temporary worker, temp job
+n	M	Auszug	Auszüge	moving out, extract
+n	M	Autofahrer	Autofahrer	car driver
+n	F	Autowerkstatt	Autowerkstätten	car repair shop
+n	M	Backkurs	Backkurse	baking course
+n	F	Bahnauskunft	Bahnauskünfte	train information service
+n	F	Bahncard	Bahncards	rail discount card
+n	F	Bahnhofstraße	Bahnhofstraßen	Station Street
+n	F	Bahnreise	Bahnreisen	train journey
+n	F	Bahnstrecke	Bahnstrecken	railway line
+n	F	Bankfiliale	Bankfilialen	bank branch
+n	N	Basiskonto	Basiskonten	basic bank account
+n	F	Bauarbeit	Bauarbeiten	construction work
+n	M	Baumarkt	Baumärkte	DIY store, hardware store
+n	M	Baustein	Bausteine	building block, module
+n	M	Befürworter	Befürworter	supporter, advocate
+n	F	Begleitung	Begleitungen	company, accompaniment
+n	M	Behälter	Behälter	container
+n	M	Behördengang	Behördengänge	trip to a government office
+n	N	Beispielgespräch	Beispielgespräche	sample conversation
+n	N	Beratungsgespräch	Beratungsgespräche	advisory meeting
+n	F	Beratungsstelle	Beratungsstellen	advice centre
+n	M	Beratungstermin	Beratungstermine	advice appointment
+n	M	Bereitschaftsdienst	Bereitschaftsdienste	on-call duty
+n	F	Berufswahl	Berufswahlen	choice of career
+n	M	Besitzer	Besitzer	owner (male)
+n	F	Besitzerin	Besitzerinnen	owner (female)
+n	M	Besprechungsraum	Besprechungsräume	meeting room
+n	F	Besserung	Besserungen	improvement, recovery
+n	F	Bestellnummer	Bestellnummern	order number
+n	F	Betriebsversammlung	Betriebsversammlungen	staff meeting
+n	F	Betriebswirtschaft	-	business administration
+n	M	Bewerber	Bewerber	applicant (male)
+n	N	Bewerbungsfoto	Bewerbungsfotos	application photo
+n	M	Bezug	Bezüge	reference, relation
+n	M	Bildungsurlaub	Bildungsurlaube	educational leave
+n	M	Bildungsweg	Bildungswege	educational path
+n	M	Bioabfall	Bioabfälle	organic waste
+n	F	Biotonne	Biotonnen	organic waste bin
+n	F	Bootstour	Bootstouren	boat trip
+n	M	Browser	Browser	browser
+n	M	Brunnen	Brunnen	fountain, well
+n	F	Buchhalterin	Buchhalterinnen	accountant (female)
+n	N	Buffet	Buffets	buffet
+n	M	Busfahrer	Busfahrer	bus driver
+n	F	Buslinie	Buslinien	bus line
+n	F	Busverbindung	Busverbindungen	bus connection
+n	N	Bußgeld	Bußgelder	fine
+n	N	Bürgerbüro	Bürgerbüros	citizens' office
+n	F	Bürokraft	Bürokräfte	office worker
+n	N	Carsharing	-	car sharing
+n	F	Dachterrasse	Dachterrassen	roof terrace
+n	N	Dankeschön	Dankeschöns	thank-you
+n	M	Dativ	Dative	dative case
+n	F	Dauerkarte	Dauerkarten	season ticket
+n	F	Dekoration	Dekorationen	decoration
+n	F	Deutschkenntnisse	-	knowledge of German
+n	M	Deutschkurs	Deutschkurse	German course
+n	N	Deutschlandticket	Deutschlandtickets	Germany ticket (national public transport pass)
+n	F	Dienstleistung	Dienstleistungen	service
+n	F	Dienstreise	Dienstreisen	business trip
+n	M	Donnerstagabend	Donnerstagabende	Thursday evening
+n	F	Einigung	Einigungen	agreement
+n	M	Einkauf	Einkäufe	purchase, shopping
+n	M	Einlass	Einlässe	admission, entry
+n	F	Einleitung	Einleitungen	introduction
+n	F	Einschränkung	Einschränkungen	restriction, limitation
+n	N	Einstiegsgehalt	Einstiegsgehälter	starting salary
+n	M	Einwand	Einwände	objection
+n	F	Einweihungsfeier	Einweihungsfeiern	housewarming party
+n	F	Einweisung	Einweisungen	instruction, briefing
+n	F	Einzelkarte	Einzelkarten	single ticket
+n	M	Einzelunterricht	-	individual lessons
+n	M	Elektriker	Elektriker	electrician
+n	N	Elektrogerät	Elektrogeräte	electrical appliance
+n	F	Elektronik	-	electronics
+n	F	Elektrotechnik	-	electrical engineering
+n	M	Elternabend	Elternabende	parents' evening
+n	F	Empfehlung	Empfehlungen	recommendation
+n	F	Endreinigung	Endreinigungen	final cleaning
+n	M	Energiepreis	Energiepreise	energy price
+n	N	Engagement	Engagements	commitment, involvement
+n	N	Erkältungsmittel	Erkältungsmittel	cold remedy
+n	N	Ersatzgerät	Ersatzgeräte	replacement device
+n	M	Ersatztermin	Ersatztermine	alternative appointment
+n	F	Etappe	Etappen	stage, leg
+n	N	Etikett	Etikette	label
+n	F	Fachkraft	Fachkräfte	skilled worker, specialist
+n	M	Fahrgast	Fahrgäste	passenger
+n	M	Fahrpreis	Fahrpreise	fare
+n	M	Fahrradraum	Fahrradräume	bicycle room
+n	F	Fahrradtour	Fahrradtouren	bike tour
+n	M	Fahrradverleih	Fahrradverleihe	bicycle rental
+n	F	Fahrschule	Fahrschulen	driving school
+n	M	Fahrstuhl	Fahrstühle	lift, elevator
+n	F	Fahrstunde	Fahrstunden	driving lesson
+n	F	Fahrtkosten	-	travel costs
+n	F	Fahrzeit	Fahrzeiten	travel time
+n	N	Familienhotel	Familienhotels	family hotel
+n	N	Familienmitglied	Familienmitglieder	family member
+n	M	Fernsehabend	Fernsehabende	evening in front of the TV
+n	M	Fernzug	Fernzüge	long-distance train
+n	N	Fertiggericht	Fertiggerichte	ready meal
+n	M	Festpreis	Festpreise	fixed price
+n	F	Filiale	Filialen	branch (of a shop or bank)
+n	F	Fluggesellschaft	Fluggesellschaften	airline
+n	M	Forscher	Forscher	researcher
+n	M	Fotoclub	Fotoclubs	photo club
+n	M	Fotokurs	Fotokurse	photography course
+n	N	Fotostudio	Fotostudios	photo studio
+n	M	Fragebogen	Fragebögen	questionnaire
+n	N	Freibad	Freibäder	outdoor swimming pool
+n	M	Freitagabend	Freitagabende	Friday evening
+n	F	Friseurin	Friseurinnen	hairdresser (female)
+n	N	Fußballtraining	-	football training
+n	M	Fußballverein	Fußballvereine	football club
+n	M	Gabelstaplerschein	Gabelstaplerscheine	forklift licence
+n	F	Gartenstraße	Gartenstraßen	Garden Street
+n	N	Gasthaus	Gasthäuser	inn, restaurant
+n	F	Gastronomie	-	catering, restaurant trade
+n	F	Geburtstagsfeier	Geburtstagsfeiern	birthday party
+n	N	Gegenargument	Gegenargumente	counter-argument
+n	M	Gegenvorschlag	Gegenvorschläge	counter-proposal
+n	F	Gehaltsabrechnung	Gehaltsabrechnungen	payslip
+n	F	Gehaltsvorstellung	Gehaltsvorstellungen	salary expectation
+n	N	Gemeindehaus	Gemeindehäuser	community centre
+n	M	Gemeinschaftsgarten	Gemeinschaftsgärten	community garden
+n	M	Gemeinschaftsraum	Gemeinschaftsräume	common room
+n	M	Genitiv	Genitive	genitive case
+n	M	Gepäcktransport	Gepäcktransporte	luggage transport
+n	M	Geschenkgutschein	Geschenkgutscheine	gift voucher
+n	M	Gesprächspartner	Gesprächspartner	conversation partner (male)
+n	F	Gesprächspartnerin	Gesprächspartnerinnen	conversation partner (female)
+n	F	Gestaltung	Gestaltungen	design, layout (telc criterion)
+n	F	Gesundheitstipps	-	health tips
+n	N	Gesundheitszentrum	Gesundheitszentren	health centre
+n	M	Getränkemarkt	Getränkemärkte	drinks store
+n	F	Gewährleistung	Gewährleistungen	warranty, guarantee
+n	N	Gewürz	Gewürze	spice
+n	F	Gleitzeit	-	flexitime
+n	F	Grafikerin	Grafikerinnen	graphic designer (female)
+n	M	Grillabend	Grillabende	barbecue evening
+n	N	Grillfest	Grillfeste	barbecue party
+n	M	Grundschüler	Grundschüler	primary school pupil
+n	M	Gruppenkurs	Gruppenkurse	group course
+n	N	Gruppenticket	Gruppentickets	group ticket
+n	N	Gästehaus	Gästehäuser	guest house
+n	N	Gästezimmer	Gästezimmer	guest room
+n	F	Gültigkeit	-	validity
+n	M	Halbmarathon	Halbmarathons	half marathon
+n	M	Hallenschuh	Hallenschuhe	indoor sports shoe
+n	N	Hallenbad	Hallenbäder	indoor swimming pool
+n	F	Halstablette	Halstabletten	throat lozenge
+n	N	Handgepäck	-	hand luggage
+n	F	Handschrift	Handschriften	handwriting
+n	N	Handwerk	-	craft, trade
+n	F	Handynummer	Handynummern	mobile phone number
+n	M	Haupteingang	Haupteingänge	main entrance
+n	M	Hauptsatz	Hauptsätze	main clause
+n	F	Hauptstraße	Hauptstraßen	main street
+n	F	Hausarbeit	Hausarbeiten	housework, term paper
+n	M	Hausbesuch	Hausbesuche	house call
+n	N	Hausfest	Hausfeste	house party
+n	M	Hausflur	Hausflure	hallway of a building
+n	N	Haushaltsgerät	Haushaltsgeräte	household appliance
+n	M	Hauskauf	Hauskäufe	purchase of a house
+n	F	Haustür	Haustüren	front door
+n	F	Heimatstadt	Heimatstädte	home town
+n	N	Heimweh	-	homesickness
+n	F	Heizkosten	-	heating costs
+n	M	Heizkörper	Heizkörper	radiator
+n	M	Hochwasserschutz	-	flood protection
+n	N	Hotelzimmer	Hotelzimmer	hotel room
+n	F	Hotline	Hotlines	hotline
+n	F	Hundebetreuung	Hundebetreuungen	dog sitting
+n	M	Hustensaft	Hustensäfte	cough syrup
+n	M	Hörtest	Hörtests	hearing test
+n	N	Hörverstehen	-	listening comprehension
+n	M	Infinitiv	Infinitive	infinitive
+n	F	Ingenieurin	Ingenieurinnen	engineer (female)
+n	F	Intelligenz	-	intelligence
+n	M	Intensivkurs	Intensivkurse	intensive course
+n	F	Internetseite	Internetseiten	website
+n	F	Intonation	-	intonation (telc criterion)
+n	F	Inventur	Inventuren	stocktaking
+n	F	Kaffeemaschine	Kaffeemaschinen	coffee machine
+n	F	Kernzeit	Kernzeiten	core working hours
+n	M	Kinderarzt	Kinderärzte	paediatrician
+n	N	Kinderbett	Kinderbetten	child's bed, cot
+n	M	Kinderclub	Kinderclubs	children's club
+n	F	Kinderkleidung	-	children's clothes
+n	M	Kinderspielplatz	Kinderspielplätze	children's playground
+n	F	Kinderstation	Kinderstationen	children's ward
+n	M	Kinoabend	Kinoabende	cinema evening
+n	F	Kinokarte	Kinokarten	cinema ticket
+n	F	Klassenfahrt	Klassenfahrten	class trip
+n	F	Kleiderkammer	Kleiderkammern	clothes bank
+n	M	Kletterwald	Kletterwälder	high ropes course
+n	M	Knieschmerz	Knieschmerzen	knee pain
+n	M	Kochabend	Kochabende	cooking evening
+n	N	Kochbuch	Kochbücher	cookbook
+n	M	Kochkurs	Kochkurse	cooking course
+n	N	Komfortkonto	Komfortkonten	premium bank account
+n	F	Komödie	Komödien	comedy
+n	F	Konditorei	Konditoreien	cake shop, patisserie
+n	M	Konjunktiv	Konjunktive	subjunctive
+n	F	Kontaktaufnahme	Kontaktaufnahmen	making contact (Sprechen Teil 1)
+n	F	Konzertkarte	Konzertkarten	concert ticket
+n	M	Krankheitstag	Krankheitstage	sick day
+n	F	Kreuzfahrt	Kreuzfahrten	cruise
+n	N	Kriterium	Kriterien	criterion
+n	M	Kritiker	Kritiker	critic
+n	N	Kulturzentrum	Kulturzentren	cultural centre
+n	F	Kundenberatung	Kundenberatungen	customer advice
+n	F	Kundenbetreuung	Kundenbetreuungen	customer care
+n	N	Kundencenter	Kundencenter	customer centre
+n	M	Kursbeginn	Kursbeginne	start of the course
+n	F	Kursgruppe	Kursgruppen	course group
+n	M	Kursraum	Kursräume	classroom
+n	M	Kursteilnehmer	Kursteilnehmer	course participant
+n	F	Köchin	Köchinnen	cook (female)
+n	M	Ladenschluss	-	closing time (of shops)
+n	M	Lagerarbeiter	Lagerarbeiter	warehouse worker
+n	F	Landstraße	Landstraßen	country road
+n	M	Landwirt	Landwirte	farmer
+n	F	Laufgruppe	Laufgruppen	running group
+n	M	Lautsprecher	Lautsprecher	loudspeaker
+n	F	Lautstärke	Lautstärken	volume
+n	N	Lehrbuch	Lehrbücher	textbook
+n	M	Leitpunkt	Leitpunkte	bullet point (telc writing task)
+n	M	Lerner	Lerner	learner
+n	F	Lernmethode	Lernmethoden	learning method
+n	M	Lernpartner	Lernpartner	study partner
+n	F	Lesenacht	Lesenächte	reading night
+n	M	Leserbrief	Leserbriefe	letter to the editor
+n	F	Lesestunde	Lesestunden	reading hour
+n	F	Lesezeit	Lesezeiten	reading time
+n	M	Lieferservice	Lieferservices	delivery service
+n	F	Lieferzeit	Lieferzeiten	delivery time
+n	F	Lücke	Lücken	gap
+n	F	Mahngebühr	Mahngebühren	reminder fee
+n	M	Malkurs	Malkurse	painting course
+n	F	Managerin	Managerinnen	manager (female)
+n	N	Marketing	-	marketing
+n	M	Marktplatz	Marktplätze	market square
+n	M	Meerblick	Meerblicke	sea view
+n	N	Mehrbettzimmer	Mehrbettzimmer	multi-bed room
+n	M	Mieterverein	Mietervereine	tenants' association
+n	N	Mietrecht	-	tenancy law
+n	M	Mietwagen	Mietwagen	rental car
+n	N	Mikrofon	Mikrofone	microphone
+n	F	Mitfahrgelegenheit	Mitfahrgelegenheiten	lift, ride share
+n	F	Mitgliedsnummer	Mitgliedsnummern	membership number
+n	N	Mittagsmenü	Mittagsmenüs	lunch menu
+n	M	Mittagstisch	Mittagstische	lunch special
+n	M	Mittwochabend	Mittwochabende	Wednesday evening
+n	N	Modellgespräch	Modellgespräche	model conversation
+n	N	Monatsende	Monatsenden	end of the month
+n	F	Monatsmiete	Monatsmieten	monthly rent
+n	F	Montage	Montagen	assembly, installation
+n	M	Muttersprachler	Muttersprachler	native speaker
+n	N	Möbelhaus	Möbelhäuser	furniture store
+n	F	Müllabfuhr	-	refuse collection
+n	F	Müllsammelaktion	Müllsammelaktionen	litter-picking campaign
+n	M	Nachbarort	Nachbarorte	neighbouring town
+n	F	Nachtruhe	-	quiet hours at night
+n	F	Nachtschicht	Nachtschichten	night shift
+n	M	Nachtzug	Nachtzüge	night train
+n	M	Nahverkehr	-	local public transport
+n	F	Nationalpark	Nationalparks	national park
+n	M	Nebenjob	Nebenjobs	side job
+n	M	Nebensatz	Nebensätze	subordinate clause
+n	F	Neuigkeit	Neuigkeiten	piece of news
+n	M	Neukunde	Neukunden	new customer
+n	M	Nichtmitglied	Nichtmitglieder	non-member
+n	M	Nutzer	Nutzer	user
+n	F	Nuss	Nüsse	nut
+n	N	Ordnungsamt	Ordnungsämter	public order office
+n	F	Originalverpackung	Originalverpackungen	original packaging
+n	N	Paar	Paare	pair, couple
+n	M	Paketdienst	Paketdienste	parcel service
+n	F	Parkgebühr	Parkgebühren	parking fee
+n	M	Passagier	Passagiere	passenger
+n	M	Passant	Passanten	passer-by
+n	F	Pauschale	Pauschalen	flat rate
+n	M	Pendler	Pendler	commuter
+n	M	Personalausweis	Personalausweise	identity card
+n	F	Pizza	Pizzen	pizza
+n	F	Pizzeria	Pizzerien	pizzeria
+n	M	Plastikstrohhalm	Plastikstrohhalme	plastic straw
+n	F	Plastiktüte	Plastiktüten	plastic bag
+n	N	Plusquamperfekt	Plusquamperfekte	past perfect
+n	M	Pool	Pools	pool
+n	N	Popcorn	-	popcorn
+n	F	Powerbank	Powerbanks	power bank
+n	N	Preisschild	Preisschilder	price tag
+n	M	Programmierer	Programmierer	programmer
+n	M	Proviant	-	provisions, food for the trip
+n	F	Präposition	Präpositionen	preposition
+n	N	Präteritum	Präterita	simple past
+n	F	Prüfungsgebühr	Prüfungsgebühren	exam fee
+n	F	Putzhilfe	Putzhilfen	cleaner
+n	F	Pädagogik	-	education studies, pedagogy
+n	F	Radioinformation	Radioinformationen	radio announcement
+n	F	Radreise	Radreisen	cycling trip
+n	F	Radtour	Radtouren	bike ride
+n	F	Regelmäßigkeit	-	regularity
+n	M	Regenplan	Regenpläne	rain plan
+n	N	Reh	Rehe	deer, roe deer
+n	F	Reha	Rehas	rehab
+n	F	Reinigungsgebühr	Reinigungsgebühren	cleaning fee
+n	M	Reisegutschein	Reisegutscheine	travel voucher
+n	F	Reiserücktrittsversicherung	Reiserücktrittsversicherungen	trip cancellation insurance
+n	M	Reisetipp	Reisetipps	travel tip
+n	M	Reisezeitraum	Reisezeiträume	travel period
+n	M	Relativsatz	Relativsätze	relative clause
+n	M	Restmüll	-	general waste
+n	F	Restmülltonne	Restmülltonnen	general waste bin
+n	M	Rhythmus	Rhythmen	rhythm
+n	F	Richtigkeit	-	correctness (telc criterion)
+n	M	Rohrbruch	Rohrbrüche	burst pipe
+n	M	Rufbus	Rufbusse	on-demand bus
+n	F	Rufnummer	Rufnummern	phone number
+n	M	Ruhetag	Ruhetage	rest day, closing day
+n	M	Rückenkurs	Rückenkurse	back exercise course
+n	F	Rückerstattung	Rückerstattungen	refund
+n	F	Rückfrage	Rückfragen	follow-up question
+n	N	Rücksendeetikett	Rücksendeetiketten	return label
+n	F	Sauna	Saunen	sauna
+n	M	Schachclub	Schachclubs	chess club
+n	F	Schichtarbeit	Schichtarbeiten	shift work
+n	M	Schichtdienst	Schichtdienste	shift duty
+n	M	Schimmel	-	mould
+n	M	Schlafsack	Schlafsäcke	sleeping bag
+n	M	Schläger	Schläger	racket, bat
+n	F	Schlüsselübergabe	Schlüsselübergaben	handing over the keys
+n	M	Schulabschluss	Schulabschlüsse	school-leaving qualification
+n	M	Schwimmkurs	Schwimmkurse	swimming course
+n	F	Schwimmschule	Schwimmschulen	swimming school
+n	F	Seilbahn	Seilbahnen	cable car
+n	N	Sekretariat	Sekretariate	secretary's office
+n	M	Sekt	Sekte	sparkling wine
+n	F	Sendungsverfolgung	Sendungsverfolgungen	parcel tracking
+n	N	Seniorenheim	Seniorenheime	retirement home
+n	N	Silvester	-	New Year's Eve
+n	F	Silvesterfeier	Silvesterfeiern	New Year's Eve party
+n	M	Snack	Snacks	snack
+n	N	Sofa	Sofas	sofa
+n	M	Softwareentwickler	Softwareentwickler	software developer
+n	F	Solaranlage	Solaranlagen	solar panel system
+n	N	Sommerfest	Sommerfeste	summer party
+n	N	Sonderangebot	Sonderangebote	special offer
+n	F	Sonnencreme	Sonnencremes	sun cream
+n	M	Sonnenschein	-	sunshine
+n	M	Sonntagabend	Sonntagabende	Sunday evening
+n	M	Sonntagnachmittag	Sonntagnachmittage	Sunday afternoon
+n	N	Spanisch	-	Spanish (language)
+n	F	Spedition	Speditionen	shipping company, removals firm
+n	F	Speise	Speisen	dish, food
+n	M	Sperrmüll	-	bulky waste
+n	F	Spiegelreflexkamera	Spiegelreflexkameras	SLR camera
+n	F	Sporthalle	Sporthallen	sports hall
+n	F	Sportkleidung	-	sportswear
+n	M	Sportkurs	Sportkurse	sports course
+n	M	Sportmediziner	Sportmediziner	sports doctor
+n	M	Sportverein	Sportvereine	sports club
+n	N	Sprachcafé	Sprachcafés	language café
+n	M	Sprachkurs	Sprachkurse	language course
+n	N	Sprachlabor	Sprachlabore	language lab
+n	F	Sprachlehrerin	Sprachlehrerinnen	language teacher (female)
+n	F	Sprachschule	Sprachschulen	language school
+n	F	Sprecherin	Sprecherinnen	speaker (female)
+n	F	Sprechzeiten	-	consultation hours
+n	F	Stadtbibliothek	Stadtbibliotheken	city library
+n	N	Stadtfest	Stadtfeste	city festival
+n	F	Stadtführung	Stadtführungen	city tour
+n	F	Stadthalle	Stadthallen	city hall (event hall)
+n	M	Stadtlauf	Stadtläufe	city run
+n	F	Stadtmitte	Stadtmitten	city centre
+n	N	Stadtmuseum	Stadtmuseen	city museum
+n	M	Stadtpark	Stadtparks	city park
+n	N	Stadtteilhaus	Stadtteilhäuser	neighbourhood centre
+n	N	Stadtteilzentrum	Stadtteilzentren	neighbourhood centre
+n	N	Stadttheater	Stadttheater	municipal theatre
+n	F	Stadtverwaltung	Stadtverwaltungen	city administration
+n	N	Stadtwerk	Stadtwerke	municipal utility
+n	F	Steckdose	Steckdosen	socket
+n	M	Stehplatz	Stehplätze	standing place
+n	N	Stellenangebot	Stellenangebote	job offer
+n	F	Stellenanzeige	Stellenanzeigen	job advertisement
+n	F	Stellungnahme	Stellungnahmen	statement, opinion
+n	M	Stoffbeutel	Stoffbeutel	cloth bag
+n	F	Stornierung	Stornierungen	cancellation
+n	F	Stornogebühr	Stornogebühren	cancellation fee
+n	M	Strandurlaub	Strandurlaube	beach holiday
+n	N	Straßenfest	Straßenfeste	street party
+n	N	Streaming	-	streaming
+n	F	Stromkosten	-	electricity costs
+n	N	Studentenwohnheim	Studentenwohnheime	student residence
+n	M	Supermarkt	Supermärkte	supermarket
+n	M	Tagesablauf	Tagesabläufe	daily routine
+n	M	Tagesausflug	Tagesausflüge	day trip
+n	M	Tanzkurs	Tanzkurse	dance course
+n	M	Tausch	Tausche	exchange, swap
+n	F	Teambesprechung	Teambesprechungen	team meeting
+n	F	Teamleiterin	Teamleiterinnen	team leader (female)
+n	N	Terminal	Terminals	terminal
+n	F	Terminvereinbarung	Terminvereinbarungen	making an appointment
+n	F	Terminvergabe	Terminvergaben	appointment booking
+n	F	Theatervorstellung	Theatervorstellungen	theatre performance
+n	M	Tierversuch	Tierversuche	animal experiment
+n	M	Traumberuf	Traumberufe	dream job
+n	M	Traumpartner	Traumpartner	dream partner
+n	N	Trikot	Trikots	jersey, sports shirt
+n	M	Transport	Transporte	transport
+n	M	Transporter	Transporter	van
+n	F	Turnhalle	Turnhallen	gym, sports hall
+n	N	Turnier	Turniere	tournament
+n	M	Töpferkurs	Töpferkurse	pottery course
+n	M	Umbau	Umbauten	conversion, rebuilding
+n	F	Umbuchung	Umbuchungen	rebooking
+n	F	Umleitung	Umleitungen	diversion, detour
+n	M	Umtausch	Umtausche	exchange (of goods)
+n	N	Umweltamt	Umweltämter	environmental agency
+n	F	Umweltfirma	Umweltfirmen	environmental company
+n	F	Umweltgruppe	Umweltgruppen	environmental group
+n	F	Umzugsfirma	Umzugsfirmen	removals company
+n	M	Umzugshelfer	Umzugshelfer	moving helper
+n	M	Umzugsservice	Umzugsservices	moving service
+n	M	Umzugswagen	Umzugswagen	moving van
+n	M	Untermieter	Untermieter	subtenant
+n	F	Unterrichtszeit	Unterrichtszeiten	lesson time
+n	M	Untertitel	Untertitel	subtitle
+n	F	Urlaubsgrüße	-	holiday greetings
+n	F	Variante	Varianten	variant, version
+n	M	Vegetarier	Vegetarier	vegetarian
+n	F	Verbraucherzentrale	Verbraucherzentralen	consumer advice centre
+n	M	Verbraucherschützer	Verbraucherschützer	consumer protection officer
+n	F	Vereinbarung	Vereinbarungen	agreement, arrangement
+n	M	Verkauf	Verkäufe	sale
+n	M	Verkehrsbetrieb	Verkehrsbetriebe	transport company
+n	M	Verkehrsclub	Verkehrsclubs	traffic club
+n	F	Verkäuferin	Verkäuferinnen	shop assistant (female)
+n	F	Vermieterin	Vermieterinnen	landlady
+n	M	Verpackungsmüll	-	packaging waste
+n	F	Verschiebung	Verschiebungen	postponement
+n	F	Vitamintablette	Vitamintabletten	vitamin tablet
+n	F	Vokabel	Vokabeln	vocabulary word
+n	F	Volkshochschule	Volkshochschulen	adult education centre
+n	M	Vorabend	Vorabende	evening before
+n	F	Vorbereitungszeit	Vorbereitungszeiten	preparation time
+n	M	Vorgesetzte	Vorgesetzten	boss, superior
+n	F	Vorkenntnisse	-	previous knowledge
+n	F	Vorlage	Vorlagen	template
+n	N	Wahlfach	Wahlfächer	optional subject
+n	M	Wanderer	Wanderer	hiker
+n	M	Wanderverein	Wandervereine	hiking club
+n	F	Warteliste	Wartelisten	waiting list
+n	M	Wasserfall	Wasserfälle	waterfall
+n	M	Wasserschaden	Wasserschäden	water damage
+n	M	Wechsel	Wechsel	change, switch
+n	F	Wechselpräposition	Wechselpräpositionen	two-way preposition
+n	F	Wegbeschreibung	Wegbeschreibungen	directions
+n	F	Weihnachtsfeier	Weihnachtsfeiern	Christmas party
+n	F	Weiterbildungsmöglichkeit	Weiterbildungsmöglichkeiten	opportunity for further training
+n	F	Wendung	Wendungen	phrase, expression
+n	M	Werktag	Werktage	working day
+n	M	Wertstoffhof	Wertstoffhöfe	recycling centre
+n	M	Wetterbericht	Wetterberichte	weather report
+n	M	Widerspruch	Widersprüche	contradiction, objection
+n	F	Wirtschaftsinformatik	-	business informatics
+n	M	Wochenendausflug	Wochenendausflüge	weekend trip
+n	M	Wochenmarkt	Wochenmärkte	weekly market
+n	F	Wohngemeinschaft	Wohngemeinschaften	shared flat
+n	M	Wohnsitz	Wohnsitze	place of residence
+n	N	Wohnungsangebot	Wohnungsangebote	flat offer
+n	F	Wohnungsanzeige	Wohnungsanzeigen	flat advertisement
+n	F	Wohnungsgeberbestätigung	Wohnungsgeberbestätigungen	landlord's confirmation of residence
+n	F	Wohnungsübergabe	Wohnungsübergaben	handing over the flat
+n	M	Wortkasten	Wortkästen	word box
+n	F	Wortstellung	Wortstellungen	word order
+n	F	Wunderkerze	Wunderkerzen	sparkler
+n	F	Wärme	-	warmth, heat
+n	M	Yogakurs	Yogakurse	yoga course
+n	N	Yogastudio	Yogastudios	yoga studio
+n	F	Zahnarztpraxis	Zahnarztpraxen	dentist's practice
+n	F	Zeitangabe	Zeitangaben	time expression
+n	M	Zeitraum	Zeiträume	period of time
+n	M	Zeitungsartikel	Zeitungsartikel	newspaper article
+n	F	Zugfahrt	Zugfahrten	train journey
+n	F	Zugreise	Zugreisen	train trip
+n	F	Zulassungsstelle	Zulassungsstellen	vehicle registration office
+n	M	Zusammenhalt	-	solidarity, cohesion
+n	M	Zuschuss	Zuschüsse	subsidy, allowance
+n	F	Zweizimmerwohnung	Zweizimmerwohnungen	two-room flat
+n	F	Überfahrt	Überfahrten	crossing (by ship)
+n	N	Übergabeprotokoll	Übergabeprotokolle	handover record
+n	F	Überraschungsparty	Überraschungspartys	surprise party
+v		abschalten – hat abgeschaltet		to switch off, to unwind
+v		anerkennen – hat anerkannt		to recognise, to accept officially
+v		ankündigen – hat angekündigt		to announce
+v		anreisen – ist angereist		to arrive, to travel there
+v		ansagen – hat angesagt		to announce
+v		anstecken – hat angesteckt		to infect, to pin on
+v		anstehen – hat angestanden		to queue, to be pending
+v		antreten – ist angetreten		to start (a job), to report for duty
+v		ausgleichen – hat ausgeglichen		to balance out, to make up for
+v		ausnehmen – hat ausgenommen		to exclude, to make an exception for
+v		ausstellen – hat ausgestellt		to issue (a document), to exhibit
+v		sich begeben – hat sich begeben		to go (to), to proceed
+v		beifügen – hat beigefügt		to enclose, to attach
+v		belegen – hat belegt		to book (a course), to prove
+v		bemängeln – hat bemängelt		to criticise, to complain about
+v		bereiten – hat bereitet		to prepare, to cause
+v		bereuen – hat bereut		to regret
+v		betonen – hat betont		to emphasise
+v		betreten – hat betreten		to enter
+v		bewahren – hat bewahrt		to keep, to preserve
+v		campen – hat gecampt		to camp
+v		einbauen – hat eingebaut		to install, to build in
+v		einfügen – hat eingefügt		to insert
+v		einteilen – hat eingeteilt		to divide, to plan
+v		entsorgen – hat entsorgt		to dispose of
+v		erfolgen – ist erfolgt		to take place, to follow
+v		erheben – hat erhoben		to charge (a fee), to raise
+v		ermäßigen – hat ermäßigt		to reduce (a price)
+v		erzeugen – hat erzeugt		to produce, to generate
+v		gefährden – hat gefährdet		to endanger
+v		gestalten – hat gestaltet		to design, to shape
+v		hinfahren – ist hingefahren		to go there
+v		hinkommen – ist hingekommen		to get there
+v		kaputtgehen – ist kaputtgegangen		to break, to stop working
+v		klären – hat geklärt		to clarify
+v		kombinieren – hat kombiniert		to combine
+v		krankschreiben – hat krankgeschrieben		to give sick leave
+v		lenken – hat gelenkt		to steer, to direct
+v		locken – hat gelockt		to lure, to attract
+v		loswerden – ist losgeworden		to get rid of
+v		mindern – hat gemindert		to reduce
+v		nachholen – hat nachgeholt		to catch up on, to make up for
+v		pausieren – hat pausiert		to take a break
+v		reizen – hat gereizt		to attract, to irritate
+v		räumen – hat geräumt		to clear, to vacate
+v		senken – hat gesenkt		to lower
+v		siezen – hat gesiezt		to address with "Sie"
+v		spüren – hat gespürt		to feel, to sense
+v		telefonieren – hat telefoniert		to phone, to talk on the phone
+v		umbuchen – hat umgebucht		to rebook
+v		ummelden – hat ummeldet		to change one's registered address
+v		unterschätzen – hat unterschätzt		to underestimate
+v		veranstalten – hat veranstaltet		to organise (an event)
+v		verabreden – hat verabredet		to arrange, to agree on
+v		vergeben – hat vergeben		to award, to give out, to forgive
+v		verkürzen – hat verkürzt		to shorten
+v		verneinen – hat verneint		to negate, to answer no
+v		vertragen – hat vertragen		to tolerate, to get along with
+v		vorlegen – hat vorgelegt		to present, to submit
+v		weglegen – hat weggelegt		to put away
+v		weiterbilden – hat weitergebildet		to train further
+v		werben – hat geworben		to advertise, to recruit
+v		widersprechen – hat widersprochen		to contradict, to disagree
+v		zurückbekommen – hat zurückbekommen		to get back
+v		zurückbringen – hat zurückgebracht		to bring back
+v		zurückfordern – hat zurückgefordert		to demand back
+v		zusammenwohnen – hat zusammengewohnt		to live together
+v		zustellen – hat zugestellt		to deliver
+v		übernachten – hat übernachtet		to stay overnight
+adj		baldig		early, soon (to come)
+adj		einzeln		single, individual
+adj		fehlend		missing
+adj		formal		formal
+adj		informell		informal
+adj		indirekt		indirect
+adj		irreal		unreal, hypothetical
+adj		italienisch		Italian
+adj		indisch		Indian
+adj		jetzig		present, current
+adj		klassisch		classical
+adj		konkret		concrete, specific
+adj		künstlich		artificial
+adj		lose		loose
+adj		vegan		vegan
+adj		geehrt		honoured (in "Sehr geehrte …")
+adj		folgend		following
+adj		vergangen		past, last
+adj		optional		optional
+adj		stabil		stable
+adj		unbequem		uncomfortable
+adj		unglücklich		unhappy
+adj		unsicher		unsure, uncertain
+adj		schick		stylish, chic
+adj		entspannt		relaxed
+adj		konzentriert		concentrated, focused
+adj		erkältet		having a cold
+adj		fit		fit
+adj		köstlich		delicious
+adj		traumhaft		dreamlike, wonderful
+adj		überflüssig		unnecessary
+adj		dauerhaft		permanent, lasting
+adj		kurzfristig		at short notice, short-term
+adj		künftig		future, upcoming
+adj		vorübergehend		temporary
+adj		gleichmäßig		even, regular
+adj		fällig		due
+adj		inbegriffen		included
+adj		planmäßig		on schedule
+adj		umtauschbar		exchangeable
+adj		barrierefrei		barrier-free, accessible
+adj		auffällig		striking, conspicuous
+adj		entscheidend		decisive
+adj		einig		in agreement
+adj		telefonisch		by phone
+adj		durchgehend		continuous
+adj		stündlich		hourly
+adj		spontan		spontaneous
+adj		trennbar		separable
+adj		weh		sore, painful
+adv		also		so, therefore
+adv		andererseits		on the other hand
+adv		einerseits		on the one hand
+adv		andernfalls		otherwise
+adv		dabei		there, at the same time
+adv		dadurch		as a result, through this
+adv		dagegen		against it, on the other hand
+adv		dahin		there, to that place
+adv		daran		on it, about it
+adv		darauf		on it, after that
+adv		darin		in it
+adv		darum		therefore, that is why
+adv		darüber		about it, above it
+adv		davon		of it, from it
+adv		davor		before it, in front of it
+adv		dazu		in addition, for that
+adv		dennoch		nevertheless
+adv		deshalb		therefore
+adv		deswegen		for that reason
+adv		doch		but, yet, after all
+adv		einmal		once, one time
+adv		etwa		about, approximately
+adv		gar		at all, even
+adv		genauso		just as, exactly the same
+adv		heraus		out (towards the speaker)
+adv		hervor		forth, out
+adv		hiermit		herewith, with this
+adv		hin		there (away from the speaker)
+adv		mal		once, just (softener)
+adv		mehrmals		several times
+adv		nämlich		namely, you see
+adv		raus		out (colloquial)
+adv		selbst		even, oneself
+adv		sogar		even
+adv		stattdessen		instead
+adv		woanders		somewhere else
+adv		worüber		about which, about what
+adv		zwar		admittedly, it is true that
+adv		halbtags		part-time
