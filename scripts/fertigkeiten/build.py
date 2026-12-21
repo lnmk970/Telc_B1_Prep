@@ -34,17 +34,22 @@ def go(links): return '<div class="go">%s</div>' % ''.join('<a%s href="../%s">%s
 OVER = tbl(['Part', 'Points', 'Time', 'What you do'], [
     ['<b>Lesen</b>', '75 (3 × 25)', 'about 90 min together with Sprachbausteine', 'Teil 1 headings to texts · Teil 2 article with a/b/c · Teil 3 situations to ads'],
     ['<b>Sprachbausteine</b>', '30 (2 × 15)', 'in the same 90 min', 'Teil 1 grammar a/b/c · Teil 2 word box'],
-    ['<b>Hören</b>', '75 (3 × 25)', 'about 30 min', 'Teil 1 short announcements · Teil 2 longer text · Teil 3 conversation, right/wrong'],
+    ['<b>Hören</b>', '75 (3 × 25)', 'about 30 min', 'Teil 1 five short texts on one topic, right/wrong, heard ONCE · Teil 2 an interview or conversation, 10 statements, heard TWICE · Teil 3 five short announcements, heard TWICE'],
     ['<b>Schreiben</b>', '45', '30 min', 'One e-mail or letter with 4 content points'],
-    ['<b>Sprechen</b>', '75 (15 + 30 + 30)', 'about 15 min, in a pair', 'Teil 1 introduce yourself · Teil 2 talk about a topic · Teil 3 plan something together'],
+    ['<b>Sprechen</b>', '75 (15 + 30 + 30)', 'about 15 min in a pair, after 20 min preparation', 'Teil 1 introduce yourself (about 3 min) · Teil 2 report an opinion text and discuss (about 6 min) · Teil 3 plan something together (about 6 min). 20 minutes of preparation before'],
 ])
 
-HOEREN = ol([
-    '<b>Before the audio:</b> read every question and underline who, what, when, where and numbers. You must know what to listen for.',
-    '<b>While listening:</b> follow the idea, not every word. Mark the answer quickly (right or wrong, or a/b/c) and let go of what you missed. Do not keep thinking about one lost sentence.',
-    '<b>Listen for the changed word.</b> The audio rarely repeats the question words. It says gratis where the question says kostenlos.',
-    '<b>Elimination:</b> if two options are clearly wrong, take the third. Never leave a gap.',
-    '<b>Between texts:</b> read the next questions at once. Use the pause, not the time after the answer is gone.',
+HOEREN = tbl(['Teil', 'Texts', 'How often', 'Points'], [
+    ['<b>1</b>', 'Five short texts on <b>one</b> topic. Each is announced (Nummer 41, 42 …). Statement right or wrong.', '<b>Once only</b>', '5 each'],
+    ['<b>2</b>', 'One interview or conversation (about 5 minutes). Ten statements, right or wrong, in the order of the text.', '<b>Twice</b> (the second time follows after a short pause)', '2.5 each'],
+    ['<b>3</b>', 'Five short announcements on different topics (radio, phone, public announcements). A line tells you the type, for example advertisement on the radio.', '<b>Twice</b>', '5 each'],
+]) + '<p class="en"><b>Check the numbers in your telc book:</b> they are taken from the book analysis in your project. Each Teil has a short pause before the text to read the statements and a pause after it to answer.</p>' + ol([
+    '<b>Before the audio:</b> read every statement and underline who, what, when, where and numbers. You must know what to listen for. Use the pause fully.',
+    '<b>Teil 1 is heard only once.</b> Mark right or wrong while you listen. Do not stay with one lost sentence: the next text starts at once.',
+    '<b>Teil 2 is heard twice.</b> On the first listening mark the sure answers. On the second listening check the open ones and the ones you were unsure of. The statements follow the order of the interview.',
+    '<b>Teil 3 is heard twice.</b> The context line (for example a radio advertisement) tells you what kind of information comes: prices, times, conditions. Listen for the number or the condition that the statement is about.',
+    '<b>Listen for the changed word.</b> The audio rarely repeats the statement words. It says gratis where the statement says kostenlos.',
+    '<b>Never leave a gap.</b> There are no minus points. If in doubt, guess after the second listening.',
 ])
 HOEREN_TRAPS = li([
     '<b>Small words flip the meaning:</b> nicht, kein, nur, erst, ab, unter / über, ohne / mit, alle / jeder, selten / immer.',
@@ -115,15 +120,17 @@ SB_TRAPS = li([
     'Small words (schon, noch, erst, nur) all fit grammatically: the meaning decides.',
 ])
 SPRECHEN = '''
-<h3>Teil 1 · kennenlernen <small>15 points</small></h3>''' + ol([
-    'Prepare a 40-second introduction: name, where you are from, where you live, family, job or study, German, hobbies, why you learn German.',
-    'Then ask your partner a question about the same things. Listen and react (Ach so, wirklich?).']) + '''
-<h3>Teil 2 · a topic <small>30 points</small></h3>''' + ol([
-    'Introduce the topic in one sentence, then your experience, your opinion and an example from your country.',
-    'Use a structure: Zuerst … · Außerdem … · Zum Schluss … · Meiner Meinung nach …',
-    'Ask your partner for his or her opinion and answer questions briefly.']) + '''
-<h3>Teil 3 · plan together <small>30 points</small></h3>''' + ol([
-    'Make suggestions (Wie wäre es, wenn …? · Ich schlage vor …), react (Gute Idee! · Das finde ich nicht so gut, weil …) and agree on a final decision.',
+<h3>Preparation <small>20 minutes before the exam</small></h3>''' + li([
+    'You prepare with your partner in the room before you go to the examiners. Use the time to read the cards and make short notes, not full sentences.']) + '''
+<h3>Teil 1 · kennenlernen <small>15 points · about 3 minutes</small></h3>''' + ol([
+    'The topics are always the same: name, where you are from, where you live, family, where you learned German, work or study, languages. Prepare each as two or three short sentences.',
+    'Then ask your partner a question and react to the answer (Ach so, wirklich?).']) + '''
+<h3>Teil 2 · an opinion text <small>30 points · about 6 minutes</small></h3>''' + ol([
+    'Each of you reads a different text with the opinion of a named person. Report it: <i>In meinem Text geht es um … [Name] sagt, dass …</i>',
+    'Then react to your partner\'s text, give your own opinion with a reason (weil, denn) and an example from your life. Ask your partner: <i>Und du? Was meinst du dazu?</i>']) + '''
+<h3>Teil 3 · plan together <small>30 points · about 6 minutes</small></h3>''' + ol([
+    'A situation with about three bullet points. Cover every point: suggest, react, decide, agree who does what.',
+    'Use: Wie wäre es, wenn …? · Ich schlage vor, dass … · Gute Idee! · Das finde ich nicht so gut, weil … · Einverstanden.',
     'Let your partner speak. Ask: Was meinst du? Both of you must talk about equally long.'])
 SPRECHEN_TRAPS = li([
     'Speaking in long memorised blocks. Short, clear sentences are better.',
@@ -137,7 +144,7 @@ def block(id_, de, en, pts, content, traps, links, extra=''):
             '<div class="trap"><b>Typical traps</b>%s</div>%s%s</section>' % (id_, e(de), e(en), pts, content, '', traps, extra, go(links)))
 
 SECS = (
-    block('hoeren', 'Hören', 'Listening', '75 points · about 30 minutes · three parts, right/wrong', HOEREN, HOEREN_TRAPS,
+    block('hoeren', 'Hören', 'Listening', '75 points · about 30 minutes · three parts, all right/wrong', HOEREN, HOEREN_TRAPS,
           [('Modelltests (Hören)', 'Modelltests/index.html', False), ('Wortschatz', 'Wortschatz/index.html', True)],
           '<h3>Words that change in the audio</h3>' + SYN +
           '<p class="tip en"><b>Daily practice (10 min):</b> listen to one German announcement or news item. After it, write down who, what and one number. Do this every day and the exam recordings will feel normal.</p>') +
