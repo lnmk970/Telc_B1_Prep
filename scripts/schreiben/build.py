@@ -6,7 +6,13 @@ from common import STRUCT, GRAM, CSS as CSS0
 from data2 import FORMAL_EMAILS, INFORMAL_EMAILS
 from data3 import UNI, BANKS, SKEL
 from extras import X
+from extras2 import X2, X3
+from extras_banks import BANKS_EXTRA
+for _r in BANKS_EXTRA: BANKS[_r] = BANKS[_r] + BANKS_EXTRA[_r]
 import data4, data5
+XALL = {}
+for _d in (X, X2, X3):
+    for _k, _v in _d.items(): XALL.setdefault(_k, []).extend(_v)
 data4.THEMES = data4.THEMES + data5.THEMES
 FORMAL_EMAILS = FORMAL_EMAILS + data4.NEW_F + data5.NEW_F
 INFORMAL_EMAILS = INFORMAL_EMAILS + data4.NEW_I + data5.NEW_I
@@ -18,6 +24,35 @@ def mk(s):
     s = re.sub(r'\{\{(.+?)\}\}', r'<u class="re">\1</u>', s)
     return re.sub(r'\[\[(.+?)\]\]', r'<span class="gap">\1</span>', s)
 def plain(s): return re.sub(r'\{\{|\}\}', '', s)
+
+# ---- phrases that really appear in sections 1-3 (Universal-Vorlage, Bausteine, Gerüste) of the same group
+CONN = {'außerdem', 'deshalb', 'deswegen', 'andernfalls', 'übrigens', 'zuerst', 'darüber hinaus', 'aus diesem grund'}
+def _clean(p):
+    out = []
+    for a in re.split(r'\s+/\s+', p):
+        a = a.strip().rstrip('.,!?:;').strip()
+        if len(a) >= 7 and (' ' in a or a.lower() in CONN): out.append(a)
+    return out
+def _template_phrases(reg):
+    src = [d for _, _, items in BANKS[reg] for d, _ in items]
+    src += [l for _, _, _, lines in SKEL[reg] for l in lines]
+    src += [d for d, _ in UNI[reg]['lines']]
+    P = set()
+    for d in src:
+        for m in re.findall(r'\{\{(.+?)\}\}', d): P.update(_clean(m))
+    return sorted(P, key=len, reverse=True)
+TPL_RE = {}
+for _r in ('formal', 'informal'):
+    _p = _template_phrases(_r)
+    TPL_RE[_r[0]] = re.compile(r'(?<!\w)(?:' + '|'.join(re.escape(x) for x in _p) + r')(?!\w)', re.I)
+def hl(text, reg_id):
+    """Escape text and underline every phrase that appears in the templates above. Returns (html, count)."""
+    rx, out, pos, n = TPL_RE[reg_id[0]], '', 0, 0
+    text = plain(text)
+    for m in rx.finditer(text):
+        out += e(text[pos:m.start()], quote=False) + '<u class="re">' + e(m.group(0), quote=False) + '</u>'
+        pos, n = m.end(), n + 1
+    return out + e(text[pos:], quote=False), n
 PAIR = {'f-ofen': 'i-ofen', 'i-ofen': 'f-ofen', 'f-termin': 'i-absage', 'i-absage': 'f-termin'}
 for _t in data4.THEMES:
     if _t[2] and _t[3]:
@@ -25,21 +60,24 @@ for _t in data4.THEMES:
 
 def email(L):
     body = [list(p) for p in L['body']]
-    for i, d, en in X.get(L['id'], []):
+    for i, d, en in XALL.get(L['id'], []):
         body[i][0] += d; body[i][1] += en
     words = len(plain(' '.join(p[0] for p in body)).split())
     formal = L['id'].startswith('f-')
-    paras = ''.join('<p class="de">%s</p><p class="en">%s</p>' % (mk(d), e(n)) for d, n in body)
+    hp = [hl(d, L['id']) for d, n in body]
+    ha, na = hl(L['anr'], L['id']); hg, ng = hl(L['gruss'], L['id'])
+    nt = na + ng + sum(c for _, c in hp)
+    paras = ''.join('<p class="de">%s</p><p class="en">%s</p>' % (h[0], e(n)) for h, (d, n) in zip(hp, body))
     pts = ''.join('<li>%s</li>' % e(p) for p in L['pts'])
     pair = ''
     if L['id'] in PAIR:
         pair = '<p class="pair">Same topic in the other register: <a href="#%s">open it</a> and compare Sie / du, greeting and tone.</p>' % PAIR[L['id']]
-    return '''<details class="lt" id="%(id)s"><summary><b>%(t)s</b><small>%(te)s</small><span class="wc">%(w)d Wörter</span></summary>
+    return '''<details class="lt" id="%(id)s"><summary><b>%(t)s</b><small>%(te)s</small><span class="wc">%(w)d Wörter · %(nt)d Vorlagen-Bausteine</span></summary>
 <div class="in"><div class="task"><b>Aufgabe</b> <small>(%(story)s)</small><p>%(task)s</p><p class="tl">Schreiben Sie etwas zu folgenden Punkten:</p><ol>%(pts)s</ol></div>
 <div class="mail"><p class="meta de">Köln, den 28.11.2026<br>%(bet)s</p><p class="meta en">Cologne, 28 Nov 2026<br>%(bete)s</p>
 <p class="de sal">%(anr)s</p><p class="en">%(anre)s</p>%(paras)s<p class="de sal">%(g)s</p><p class="en">%(ge)s</p><p class="de sal">%(n)s</p></div>%(pair)s</div></details>''' % dict(
         id=L['id'], t=e(L['t']), te=e(L['te']), w=words, story=e(L['story']), task=e(L['task']), pts=pts, bet=e(L['bet']), bete=e(L['bete']),
-        anr=e(L['anr']), anre=e(L['anre']), paras=paras, g=e(L['gruss']), ge=e(L['gruse']), n=e(L['name']), pair=pair)
+        anr=ha, anre=e(L['anre']), paras=paras, g=hg, ge=e(L['gruse']), nt=nt, w2=0, n=e(L['name']), pair=pair)
 
 def uni(reg):
     U = UNI[reg]
@@ -65,7 +103,7 @@ def group(reg, emails, ident, title, sub, note):
 <h3 class="sh">1 · Universal-Vorlage mit Lücken</h3>%s
 <h3 class="sh">2 · Bausteine zum Wiederverwenden</h3><p class="en">Tap a group to open lines you can copy into any email.</p>%s
 <h3 class="sh">3 · Gerüste für verschiedene Themen</h3>%s
-<h3 class="sh">4 · Beispiel-E-Mails (ca. 80–180 Wörter)</h3><p class="en">Each email is built from the lines above. Underlined parts are reusable phrases.</p>%s</section>''' % (
+<h3 class="sh">4 · Beispiel-E-Mails (ca. 130–180 Wörter)</h3><p class="en">Every example has more than 130 words. <u class="re">Green underline</u> = a phrase taken from the templates above (sections 1–3: Universal-Vorlage, Bausteine, Gerüste). The number next to the title counts these phrases. Tip: copy the green phrases, change the details, and you have a full email.</p>%s</section>''' % (
         ident, reg, title, sub, note, uni(reg), banks(reg), skels(reg), ''.join(email(x) for x in emails))
 
 
@@ -166,10 +204,10 @@ EP = EP + [(t[2], t[3], t[0]) for t in data4.THEMES if t[2] and t[3] and t[2] no
 ALLE = {x['id']: x for x in FORMAL_EMAILS + INFORMAL_EMAILS}
 def mail_html(L):
     body = [list(p) for p in L['body']]
-    for i, d, en in X.get(L['id'], []): body[i][0] += d; body[i][1] += en
+    for i, d, en in XALL.get(L['id'], []): body[i][0] += d; body[i][1] += en
     words = len(plain(' '.join(p[0] for p in body)).split())
-    paras = ''.join('<p class="de">%s</p><p class="en">%s</p>' % (mk(d), e(n)) for d, n in body)
-    return '<p class="flow">%s <small>(%d Wörter)</small></p><div class="mail"><p class="meta de">%s</p><p class="de sal">%s</p>%s<p class="de sal">%s<br>%s</p></div>' % (e(L['t']), words, e(L['bet']), e(L['anr']), paras, e(L['gruss']), e(L['name']))
+    paras = ''.join('<p class="de">%s</p><p class="en">%s</p>' % (hl(d, L['id'])[0], e(n)) for d, n in body)
+    return '<p class="flow">%s <small>(%d Wörter)</small></p><div class="mail"><p class="meta de">%s</p><p class="de sal">%s</p>%s<p class="de sal">%s<br>%s</p></div>' % (e(L['t']), words, e(L['bet']), hl(L['anr'], L['id'])[0], paras, hl(L['gruss'], L['id'])[0], e(L['name']))
 def mails_side():
     out = ''
     for f, i, lab in EP:
