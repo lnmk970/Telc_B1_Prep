@@ -6,6 +6,9 @@ from common import STRUCT, GRAM, CSS as CSS0
 from data2 import FORMAL_EMAILS, INFORMAL_EMAILS
 from data3 import UNI, BANKS, SKEL
 from extras import X
+import data4
+FORMAL_EMAILS = FORMAL_EMAILS + data4.NEW_F
+INFORMAL_EMAILS = INFORMAL_EMAILS + data4.NEW_I
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'Schreiben')
 os.makedirs(OUT, exist_ok=True)
 e = html.escape
@@ -15,6 +18,9 @@ def mk(s):
     return re.sub(r'\[\[(.+?)\]\]', r'<span class="gap">\1</span>', s)
 def plain(s): return re.sub(r'\{\{|\}\}', '', s)
 PAIR = {'f-ofen': 'i-ofen', 'i-ofen': 'f-ofen', 'f-termin': 'i-absage', 'i-absage': 'f-termin'}
+for _t in data4.THEMES:
+    if _t[2] and _t[3]:
+        PAIR.setdefault(_t[2], _t[3]); PAIR.setdefault(_t[3], _t[2])
 
 def email(L):
     body = [list(p) for p in L['body']]
@@ -58,7 +64,7 @@ def group(reg, emails, ident, title, sub, note):
 <h3 class="sh">1 · Universal-Vorlage mit Lücken</h3>%s
 <h3 class="sh">2 · Bausteine zum Wiederverwenden</h3><p class="en">Tap a group to open lines you can copy into any email.</p>%s
 <h3 class="sh">3 · Gerüste für verschiedene Themen</h3>%s
-<h3 class="sh">4 · Beispiel-E-Mails (ca. 160–180 Wörter)</h3><p class="en">Each email is built from the lines above. Underlined parts are reusable phrases.</p>%s</section>''' % (
+<h3 class="sh">4 · Beispiel-E-Mails (ca. 80–180 Wörter)</h3><p class="en">Each email is built from the lines above. Underlined parts are reusable phrases.</p>%s</section>''' % (
         ident, reg, title, sub, note, uni(reg), banks(reg), skels(reg), ''.join(email(x) for x in emails))
 
 
@@ -155,6 +161,7 @@ def skel_side():
 
 EP = [('f-ofen', 'i-ofen', 'Der Ofen funktioniert nicht'), ('f-termin', 'i-absage', 'Absage / Termin verschieben'), ('f-anfrage', 'i-antwort', 'Anfrage / Antwort'),
       ('f-mantel', 'i-ausflug', 'Bitte / Vorschlag'), ('f-bewerbung', 'i-einladung', 'Bewerbung / Einladung'), ('f-kuendigung', 'i-dank', 'Kündigung / Dank'), ('f-beschwerde', 'i-entschuldigung', 'Beschwerde / Entschuldigung')]
+EP = EP + [(t[2], t[3], t[0]) for t in data4.THEMES if t[2] and t[3] and t[2] not in [p[0] for p in EP]]
 ALLE = {x['id']: x for x in FORMAL_EMAILS + INFORMAL_EMAILS}
 def mail_html(L):
     body = [list(p) for p in L['body']]
@@ -187,7 +194,7 @@ details.bk>.sb-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 8px
 '''
 
 LEG = '<div class="legend"><b>Legende</b> <u class="re">unterstrichen = wiederverwendbare Wendung</u> <span class="gap">gelb = Lücke zum Ausfüllen</span> <span class="en">grün = English</span></div>'
-INTRO = '''<p class="en intro"><b>Which topics?</b> A mix of both. Two common situations are written in both registers (broken oven: Sie to the landlord and du to a friend; cancelling or postponing: Sie to an office and du to a friend), so you see exactly what changes: Sie/Ihnen vs du/dir, Sehr geehrte… vs Liebe…, Könnten Sie… vs Kannst du…. The rest are topics that really appear in the telc exam for each register: formal = complaint, inquiry, application, cancellation, return; informal = invitation, reply, apology, thanks, planning. They match the stories in Geschichten.</p>'''
+INTRO = '''<p class="en intro"><b>Which topics?</b> All the usual telc B1 situations, most of them in <b>both</b> registers: invitation, visit, wedding, new job, moving, learning German, advice, hotel and travel, holiday greetings, illness, apology, thanks, noise, looking for a flat, the broken oven, cancelling. Use the <a href="#themen">topic overview</a> to jump to the Sie or du version, and read <a href="#hinweise">the hints</a> before you write. The formal-only topics (complaint, application, cancellation) are extra practice for register and grammar.</p>'''
 CSS = CSS0 + CSS_SB + '''
 .legend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 u.re{text-decoration:underline;text-decoration-color:#1fa971;text-decoration-thickness:2px;text-underline-offset:3px;background:#1fa97118;border-radius:2px}
@@ -243,6 +250,31 @@ def telc_section():
             '<h3 class="sh">6 · Typische Fehler</h3>' + err +
             '<h3 class="sh">7 · Vier Musteraufgaben im telc-Format</h3><p class="en note">Each task: the received e-mail, the four Leitpunkte with keywords, and a model answer. Try to write your own answer first.</p>' + tasks + '</section>')
 TELC = telc_section()
+
+def hints_html():
+    st = _tb([('<b>%s</b><span class="en">%s</span>' % (e(a), e(b)), '<p class="en">%s</p>' % e(c), '<p class="de">%s</p>' % e(d).replace('\n', '<br>')) for a, b, c, d in data4.HINTS_STRUCT], ['Teil', 'Rule', 'Beispiel'])
+    tp = '<ul class="cl">%s</ul>' % ''.join('<li>%s <small class="de">%s</small></li>' % (e(a), e(b)) for a, b in data4.HINTS_TIPS)
+    pr = _tb([('<b>%s</b>' % e(a), '<span class="de">%s</span>' % e(b), '<span class="de">%s</span>' % e(c), '<span class="de">%s</span>' % e(d)) for a, b, c, d in data4.PRONOUNS], ['Form', 'Verb', 'Pronouns', 'Greeting'])
+    ph = _tb([('<b>%s</b>' % e(a), '<span class="de">%s</span>' % e(b)) for a, b in data4.PHRASE_TYPES], ['Function', 'Typical phrases'])
+    return ('<section id="hinweise" class="grp telc"><h2>Hinweise und Checkliste <small>Hints for every register</small></h2>'
+            '<p class="en note">Short hints that work for formal (Sie), semi-formal and informal (du) e-mails. Use them as a last check before you leave the exam.</p>'
+            '<h3 class="sh">1 · Aufbau eines Briefes / einer E-Mail <small class="en">7 parts</small></h3>' + st +
+            '<p class="note en"><b>In the exam:</b> the telc marking asks for a fitting salutation and closing greeting. Place, date and subject line are good habits for real letters; do not lose time on them if you are short of time.</p>' +
+            '<h3 class="sh">2 · du, ihr oder Sie? <small class="en">pick one and keep it</small></h3>' + pr +
+            '<p class="note en"><b>Semi-formal:</b> use Sie, but a warmer greeting such as „Liebe Frau Lehmann,“ and „Mit besten Grüßen“. Colleagues who say Sie to each other often write semi-formally.</p>' +
+            '<h3 class="sh">3 · Tipps und Checkliste</h3>' + tp +
+            '<h3 class="sh">4 · Wendungen nach Funktion</h3>' + ph + '</section>')
+def themen_html():
+    rows = []
+    for de, en, f, i, note in data4.THEMES:
+        fa = '<a href="#%s">Sie</a>' % f if f else '<span class="mut">–</span>'
+        ia = '<a href="#%s">du</a>' % i if i else '<span class="mut">–</span>'
+        rows.append(('<b>%s</b><span class="en">%s</span>%s' % (e(de), e(en), ('<span class="en"><i>%s</i></span>' % e(note)) if note else ''), fa, ia))
+    return ('<section id="themen" class="grp telc"><h2>Themen: Sie und du <small>All topics in both registers</small></h2>'
+            '<p class="en note">Every common telc B1 e-mail topic, with a Sie version and a du version where it makes sense. Tap Sie or du to jump to the model e-mail. The side-by-side view at the bottom shows both next to each other.</p>' +
+            _tb(rows, ['Thema', 'Formell', 'Informell']) + '</section>')
+HINTS = hints_html()
+THEMEN = themen_html()
 CSS_T = '''
 .tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en{display:block}.tb td:first-child{width:30%}
 .cl{padding-left:1.1em;margin:.3em 0}.cl li{margin:.35em 0}.grp.telc h2{border-color:#1fa971}.card.bad{border-top:4px solid #c0392b}.card.good{border-top:4px solid #1fa971}.de.bad{color:#a5281b;text-decoration:line-through}.de.good{color:#117a4e;font-weight:600}
@@ -251,9 +283,11 @@ CSS_T = '''
 page = '''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Schreiben-Vorlagen · telc B1</title><link rel="icon" type="image/png" href="../icon-192.png"><style>%(css)s</style></head><body>
 <header><div class="wrap"><a href="../index.html">← Startseite</a><h1>Schreiben-Vorlagen</h1><p class="sub">telc B1 · Vorlagen, Bausteine und Beispiel-E-Mails, formell und informell, mit englischer Hilfe</p></div></header>
-<div class="bar"><div class="wrap"><a href="#telc">telc-Aufgabe</a><a href="#grundlagen">Grundlagen</a><a class="f" href="#formell">Formell (Sie)</a><a class="i" href="#informell">Informell (du)</a><a href="#grammatik">Grammatik</a><a href="#fehler">Fehler</a><a href="#vergleich">Sie | du</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
+<div class="bar"><div class="wrap"><a href="#telc">telc-Aufgabe</a><a href="#hinweise">Hinweise</a><a href="#themen">Themen</a><a href="#grundlagen">Grundlagen</a><a class="f" href="#formell">Formell (Sie)</a><a class="i" href="#informell">Informell (du)</a><a href="#grammatik">Grammatik</a><a href="#fehler">Fehler</a><a href="#vergleich">Sie | du</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
 <main>%(leg)s%(intro)s
 %(telc)s
+%(hints)s
+%(themen)s
 <div id="grundlagen">%(struct)s</div>
 %(formal)s
 %(informal)s
@@ -268,7 +302,7 @@ var all=false;op.onclick=function(){all=!all;document.querySelectorAll('details.
 function openHash(){var h=location.hash.slice(1);var d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 addEventListener('hashchange',openHash);openHash()})();
 </script></body></html>
-''' % dict(css=CSS + CSS_T, leg=LEG, telc=TELC, intro=INTRO, struct=STRUCT,
+''' % dict(css=CSS + CSS_T, leg=LEG, telc=TELC, hints=HINTS, themen=THEMEN, intro=INTRO, struct=STRUCT,
            formal=group('formal', FORMAL_EMAILS, 'formell', 'Formelle E-Mails und Briefe', 'Formal (Sie)', 'Use for authorities, companies, landlords, schools, employers. Always: Sie, Betreff, Sehr geehrte…, Mit freundlichen Grüßen.'),
            informal=group('informal', INFORMAL_EMAILS, 'informell', 'Informelle E-Mails', 'Informal (du)', 'Use for friends and family. Always: du, Liebe/Lieber…, Viele Grüße. Warm and personal, but still complete sentences and all four content points.'),
            gram=GRAM, side=SIDE)
