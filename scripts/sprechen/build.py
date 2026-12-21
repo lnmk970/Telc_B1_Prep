@@ -136,7 +136,7 @@ details.lt summary .wc{margin-left:auto;color:var(--mut);font-size:.82rem}.mail 
 page = '''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sprechen-Vorlagen · telc B1</title><link rel="icon" type="image/png" href="../icon-192.png"><style>%(css)s</style></head><body>
 <header><div class="wrap"><a href="../index.html">← Startseite</a><h1>Sprechen-Vorlagen</h1><p class="sub">telc B1 mündliche Prüfung: Teil 1, 2 und 3 · Vorlagen, Bausteine und Beispielgespräche mit englischer Hilfe</p></div></header>
-<div class="bar"><div class="wrap"><a href="#telc">Prüfung</a><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#teil3">Teil 3</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
+<div class="bar"><div class="wrap"><a href="#telc">Prüfung</a><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#teil3">Teil 3</a><a href="themen/index.html" style="background:#ffd400">Alle Themen</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
 <main>%(leg)s<section><h2>Überblick <small>The oral exam</small></h2><div class="grid">%(ov)s</div></section>
 %(t1)s%(t2)s%(t3)s</main>
 <script>
