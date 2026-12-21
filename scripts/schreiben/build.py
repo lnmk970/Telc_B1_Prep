@@ -277,7 +277,7 @@ def themen_html():
 HINTS = hints_html()
 THEMEN = themen_html()
 CSS_T = '''
-.tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en{display:block}.tb td:first-child{width:30%}
+.tb td:first-child{white-space:normal;font-weight:400}.tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en{display:block}.tb td:first-child{width:30%}
 .cl{padding-left:1.1em;margin:.3em 0}.cl li{margin:.35em 0}.grp.telc h2{border-color:#1fa971}.card.bad{border-top:4px solid #c0392b}.card.good{border-top:4px solid #1fa971}.de.bad{color:#a5281b;text-decoration:line-through}.de.good{color:#117a4e;font-weight:600}
 '''
 

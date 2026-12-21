@@ -114,7 +114,7 @@ def _ins(sec, add):
     return sec[:i] + add + sec[i:]
 t1 = _ins(t1, t1add); t2 = _ins(t2, t2add); t3 = _ins(t3, t3add)
 CSS_T = '''
-.tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en,.tb td .de{display:block}.tb td:first-child{width:30%}
+.tb td:first-child{white-space:normal;font-weight:400}.tb{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}.tb td,.tb th{overflow-wrap:anywhere;padding:7px 10px;border-top:1px solid #eee;vertical-align:top;text-align:left}.tb th{background:#f3f1ea;font-size:.8rem}.tb td .en,.tb td .de{display:block}.tb td:first-child{width:30%}
 .grp.telc h2{border-color:#1fa971}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.de.bad{color:#a5281b;text-decoration:line-through}.de.good{color:#117a4e;font-weight:600}.in h4{margin:14px 0 4px}
 '''
 
