@@ -92,4 +92,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('.gw')&&!e.target.clo
 function route(){SH.classList.remove('o');const id=location.hash.slice(1);id?story(id):list()}
 addEventListener('hashchange',route);route();
 $('#th').onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('wsTheme',n)}catch(e){}};
-</script><!--toc--><script src="../toc.js" defer></script></body></html>
+</script><!--toc--><script src="../toc.js" defer></script><!--dict--><script src="../dict.js" defer></script></body></html>
