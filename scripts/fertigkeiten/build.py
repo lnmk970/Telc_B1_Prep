@@ -14,7 +14,7 @@ header a{color:#ffd400;text-decoration:none;font-weight:700}h1{margin:.3em 0 .1e
 main{max-width:900px;margin:0 auto;padding:6px 14px 90px}section{margin-top:30px;scroll-margin-top:56px}h2{font-size:1.4rem;margin:0 0 10px;border-bottom:3px solid var(--ac);padding-bottom:4px}
 h2 small,h3 small{font-weight:600;color:var(--mut);font-size:.8rem;margin-left:6px}h3{margin:16px 0 6px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.card h3{margin-top:0}
-table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}th{background:#f0ece0;text-align:left;padding:6px 8px}td{padding:6px 8px;border-top:1px solid #eee;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}th{background:#f0ece0;text-align:left;padding:6px 8px}td{padding:6px 8px;border-top:1px solid #eee;vertical-align:top}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}.tw table{min-width:560px}
 .en{color:var(--g);font-size:.92rem}body.noen .en{display:none}
 .tip{background:#fff7cc;border-left:4px solid var(--ac);padding:6px 10px;border-radius:6px;font-size:.93rem;margin:.6em 0 0}
 .trap{background:#fdeceb;border-left:4px solid var(--r);padding:6px 10px;border-radius:6px;font-size:.93rem;margin:.6em 0 0}
@@ -25,7 +25,7 @@ ol,ul{margin:.3em 0;padding-left:1.25em}li{margin:.25em 0}
 '''
 
 def tbl(head, rows):
-    return '<table><tr>%s</tr>%s</table>' % (''.join('<th>%s</th>' % e(h) for h in head),
+    return '<div class="tw"><table><tr>%s</tr>%s</table></div>' % (''.join('<th>%s</th>' % e(h) for h in head),
         ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows))
 def li(items): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % i for i in items)
 def ol(items): return '<ol>%s</ol>' % ''.join('<li>%s</li>' % i for i in items)
