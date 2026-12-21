@@ -152,15 +152,15 @@ PAGE = '''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name=
 <div class="bar"><div class="wrap"><a href="#pruefung">Prüfung</a><a href="#methode">Methode</a><a href="#grammatik">Grammatik</a><a href="#mix">Mix-Training</a><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#fallen">Fallen</a><span class="sp"></span><button id="en" type="button">Englisch: an</button><button id="op" type="button">Alle öffnen</button></div></div>
 <main>
 <section id="pruefung"><h2>Die Prüfung <small>What the exam asks</small></h2><div class="grid">%(ex)s</div>
-<p class="tip en"><b>Why this matters:</b> Sprachbausteine are 30 of 225 written points. The same 18 topics also decide whether your speaking and writing sound correct. Understand the rule, do the six questions, and use the form in your next Schreiben text.</p></section>
+<p class="tip en"><b>Why this matters:</b> Sprachbausteine are 30 of 225 written points. The same 20 topics also decide whether your speaking and writing sound correct. Understand the rule, do the six questions, and use the form in your next Schreiben text.</p></section>
 <section id="methode"><h2>Methode <small>6 steps for every gap</small></h2><div class="card"><ol>%(meth)s</ol></div></section>
-<section id="grammatik"><h2>Grammatik verstehen und trainieren <small>18 topics · rules · examples · 6 questions each</small></h2>
+<section id="grammatik"><h2>Grammatik verstehen und trainieren <small>20 topics · rules · examples · 6 questions each</small></h2>
 <p class="en">Open a topic. Read the rules (2 minutes), look at the examples, then answer the six questions. Your best score is saved on this device. Aim for 5 of 6 on every topic.</p>%(top)s</section>
 <section id="mix"><h2>Mix-Training <small>15 random questions from all topics</small></h2><div class="mix" id="mixbox"><p class="en">Mixed questions are closer to the exam: you do not know the topic in advance.</p></div><button class="bt" id="mixgo" type="button">Start a round</button></section>
 <section id="teil1"><h2>Teil 1 Übung <small>an e-mail · 10 gaps · a / b / c</small></h2><p class="en">Choose one option for each gap, then press Check. Each correct answer is 1.5 points.</p>
 <h3>Set A · to a friend (du)</h3><div id="t1-0"></div><h3 style="margin-top:22px">Set B · to a school (Sie)</h3><div id="t1-1"></div></section>
 <section id="teil2"><h2>Teil 2 Übung <small>a text · 10 gaps · box with 15 words</small></h2><p class="en">Each word is used only once and five words stay unused. Fill the sure gaps first.</p>
-<h3>Set A · about a sports club</h3><div id="t2-0"></div><h3 style="margin-top:22px">Set B · to a travel agency</h3><div id="t2-1"></div></section>
+<h3>Set A · about a sports club</h3><div id="t2-0"></div><h3 style="margin-top:22px">Set B · to a travel agency</h3><div id="t2-1"></div><h3 style="margin-top:22px">Set C · advice for a colleague who moves (du) <small>collocations and linking words</small></h3><div id="t2-2"></div><h3 style="margin-top:22px">Set D · complaint about a language course (Sie)</h3><div id="t2-3"></div><h3 style="margin-top:22px">Set E · answer to a birthday invitation (du)</h3><div id="t2-4"></div></section>
 <section id="fallen"><h2>Die typischen Fallen <small>The traps</small></h2><div class="grid"><div class="card"><h3>Teil 1</h3><ul class="tr">%(tr1)s</ul></div><div class="card"><h3>Teil 2</h3><ul class="tr">%(tr2)s</ul></div></div>
 <p class="tip en"><b>For speaking and writing:</b> pick two topics a week (for example connectors and Perfekt). In every Schreiben text, tick them: is the verb at the end after weil? Is the Partizip II at the end? A rule you use is a rule you keep.</p></section>
 </main><script>%(js)s</script></body></html>'''

@@ -110,7 +110,7 @@ SB = ol([
     '<b>Teil 1</b> (a/b/c): read the whole e-mail first, then decide gap by gap. Look at the words before and after the gap: case, verb position, register.',
     '<b>Teil 2</b> (box): decide the word type first (connector, preposition, pronoun, verb). Fill the sure gaps first. Each word is used only once and five are not used.',
     'About 15 minutes for both parts together is enough. Do not stay long on one gap.',
-    'Train the 18 topics on the Sprachbausteine page. That grammar is also what makes your speaking and writing correct.',
+    'Train the 20 topics on the Sprachbausteine page. That grammar is also what makes your speaking and writing correct.',
 ])
 SB_TRAPS = li([
     'The word fits the meaning but not the word order (denn / weil, deshalb / weil).',
