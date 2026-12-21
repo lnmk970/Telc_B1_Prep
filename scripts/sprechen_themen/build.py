@@ -8,6 +8,14 @@ from data_t2a import T2A
 from data_t2b import T2B, QUICK, T2_PHR, T2_TIPS
 from data_t3a import T3A
 from data_t3b import T3S, T3_STEPS, T3_TIME, T3_TIPS
+from data_t1b import T1B
+from data_t2c import T2C, QUICK2
+from data_t3c import T3C, T3S2
+T1 = T1 + T1B
+T2B = T2B + T2C
+QUICK = QUICK + QUICK2
+T3A = T3A + T3C
+T3S = T3S + T3S2
 
 OUT = os.path.join(HERE, '..', '..', 'docs', 'Sprechen', 'themen')
 e = html.escape

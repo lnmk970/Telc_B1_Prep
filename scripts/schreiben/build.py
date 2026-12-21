@@ -6,9 +6,10 @@ from common import STRUCT, GRAM, CSS as CSS0
 from data2 import FORMAL_EMAILS, INFORMAL_EMAILS
 from data3 import UNI, BANKS, SKEL
 from extras import X
-import data4
-FORMAL_EMAILS = FORMAL_EMAILS + data4.NEW_F
-INFORMAL_EMAILS = INFORMAL_EMAILS + data4.NEW_I
+import data4, data5
+data4.THEMES = data4.THEMES + data5.THEMES
+FORMAL_EMAILS = FORMAL_EMAILS + data4.NEW_F + data5.NEW_F
+INFORMAL_EMAILS = INFORMAL_EMAILS + data4.NEW_I + data5.NEW_I
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'Schreiben')
 os.makedirs(OUT, exist_ok=True)
 e = html.escape
