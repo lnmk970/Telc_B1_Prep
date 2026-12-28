@@ -46,13 +46,13 @@ u.re{text-decoration:none;background:#fff0a0;border-radius:3px;padding:0 2px;bor
 .note{background:#fdeceb;border-left:4px solid var(--r);padding:6px 10px;border-radius:6px;font-size:.93rem;margin:.6em 0 0}
 ul,ol{margin:.3em 0;padding-left:1.25em}li{margin:.25em 0}
 details.tc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0}
-details.tc>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+details.tc>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 details.tc>summary::-webkit-details-marker{display:none}
 details.tc>summary:before{content:"\\25B8";color:var(--blue)}details.tc[open]>summary:before{content:"\\25BE"}
 details.tc>summary small{color:var(--mut);font-weight:600;font-size:.82rem}
 details.tc .in{padding:0 14px 12px}
 details.tc.done>summary{background:#e6f4ea;border-radius:12px}
-.chk{margin-left:auto;font-weight:600;font-size:.82rem;color:var(--mut);cursor:pointer}
+.chk{margin:0 10px 0 0;cursor:pointer;display:inline-flex;align-items:center}.chk input{width:20px;height:20px;accent-color:#1fa971;cursor:pointer}
 .sec{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
 .lab{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;font-size:.75rem;font-weight:700;padding:1px 8px;margin-right:6px}
 .lab.b{background:var(--blue)}.lab.g{background:var(--g)}.lab.r{background:var(--r)}
@@ -84,9 +84,10 @@ def t1_card(t):
 
 def card(part, cid, title_de, title_en, cat, body, small=''):
     q = (title_de + ' ' + title_en + ' ' + cat).lower()
-    return ('<details class="tc" id="%s" data-part="%s" data-cat="%s" data-q="%s"><summary>%s <small>%s</small>'
-            '<label class="chk" onclick="event.stopPropagation()"><input type="checkbox" data-k="%s"> geübt</label></summary><div class="in">%s</div></details>'
-            % (cid, part, e(cat), e(q), e(title_de), e(title_en + (' · ' + small if small else '')), cid, body))
+    return ('<details class="tc" id="%s" data-part="%s" data-cat="%s" data-q="%s"><summary>'
+            '<label class="chk" title="Mark as practised" onclick="event.stopPropagation()"><input type="checkbox" data-k="%s" aria-label="geübt"></label>'
+            '<span>%s <small>%s</small></span></summary><div class="in">%s</div></details>'
+            % (cid, part, e(cat), e(q), cid, e(title_de), e(title_en + (' · ' + small if small else '')), body))
 
 def phr_table(rows):
     return '<table><tr><th>Wann?</th><th>Frequent sentences</th></tr>' + ''.join(
