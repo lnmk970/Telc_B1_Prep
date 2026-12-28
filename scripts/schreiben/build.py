@@ -234,6 +234,8 @@ def skel_side():
 EP = [('f-ofen', 'i-ofen', 'Der Ofen funktioniert nicht'), ('f-termin', 'i-absage', 'Absage / Termin verschieben'), ('f-anfrage', 'i-antwort', 'Anfrage / Antwort'),
       ('f-mantel', 'i-ausflug', 'Bitte / Vorschlag'), ('f-bewerbung', 'i-einladung', 'Bewerbung / Einladung'), ('f-kuendigung', 'i-dank', 'Kündigung / Dank'), ('f-beschwerde', 'i-entschuldigung', 'Beschwerde / Entschuldigung')]
 EP = EP + [(t[2], t[3], t[0]) for t in data4.THEMES if t[2] and t[3] and t[2] not in [p[0] for p in EP]]
+_FORD = {x['id']: n for n, x in enumerate(FORMAL_EMAILS)}
+EP = sorted(EP, key=lambda p: _FORD.get(p[0], 999))      # same order as the separate Sie list above
 ALLE = {x['id']: x for x in FORMAL_EMAILS + INFORMAL_EMAILS}
 def mail_html(L):
     body = [list(p) for p in L['body']]
@@ -244,7 +246,7 @@ def mail_html(L):
 def mails_side():
     out = ''
     for f, i, lab in EP:
-        out += '<details class="lt sbm"><summary><b>%s</b><small>%s | %s</small></summary><div class="sb-r"><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div></details>' % (e(lab), 'Sie', 'du', dh(mail_html(ALLE[f]), 'F'), dh(mail_html(ALLE[i]), 'I'))
+        out += '<details class="lt sbm" data-f="%s" data-i="%s"><summary><b>%s</b><small>%s | %s</small></summary><div class="sb-r"><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div></details>' % (f, i, e(lab), 'Sie', 'du', dh(mail_html(ALLE[f]), 'F'), dh(mail_html(ALLE[i]), 'I'))
     return out
 
 SIDE = '''<section id="vergleich"><h2>Vergleich: Sie und du nebeneinander <small>Formal and informal side by side</small></h2>
