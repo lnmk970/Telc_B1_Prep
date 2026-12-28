@@ -108,9 +108,42 @@ def group(reg, emails, ident, title, sub, note):
 
 
 # ---------------------------------------------------------------- side-by-side comparison (Sie | du)
+
+# ---- mark the register signals (blue = formal Sie, orange = informal du) inside the German lines of the comparison
+_FP = ['Sehr geehrte Damen und Herren', 'Sehr geehrter', 'Sehr geehrte', 'Mit freundlichen Grüßen', 'Mit besten Grüßen', 'Freundliche Grüße', 'Hochachtungsvoll',
+       'Hiermit', 'Bezug nehmend', 'Vielen Dank im Voraus', 'Besten Dank', 'Ihnen', 'Ihrem', 'Ihren', 'Ihrer', 'Ihres', 'Ihre', 'Ihr', 'Sie', 'Könnten', 'Wären', 'Würden', 'Hätten',
+       'Dürften', 'mitteilen', 'baldige', 'Rückmeldung', 'zur Verfügung', 'Rückfragen', 'Unannehmlichkeiten', 'erwarte', 'Andernfalls', 'Darüber hinaus', 'Zusätzlich', 'Betreff:',
+       'Ich wende mich an', 'möchte ich', 'schriftlich', 'Verständnis', 'Hochachtungsvoll']
+_IP = ['Liebe Grüße', 'Herzliche Grüße', 'Viele Grüße', 'Bis bald', 'Bis später', 'Alles Gute', 'Stell dir vor', 'Danke dir', 'Danke', 'Hallo', 'Hi', 'Hey', 'Liebe', 'Lieber', 'Tschüss',
+       'dich', 'dir', 'dein', 'deine', 'deinen', 'deinem', 'deiner', 'deines', 'Dein', 'Deine', 'euch', 'euer', 'eure', 'du', 'Du', 'echt', 'super', 'toll', 'klar', 'bisschen', 'mal',
+       'Gib', 'Schreib', 'Sag', 'Melde', 'Komm', 'Ruf', 'Sei', 'Lass', 'Antworte', 'Bring', 'Schick', 'Hilf', 'Denk', 'Schau', 'Mach', 'Nimm', 'Frag']
+_DU = ['kannst', 'hast', 'bist', 'willst', 'weißt', 'möchtest', 'könntest', 'wärst', 'hättest', 'solltest', 'musst', 'brauchst', 'schaffst', 'kommst', 'gehst', 'siehst', 'machst', 'hörst',
+       'schreibst', 'sagst', 'meinst', 'findest', 'wirst', 'magst', 'darfst', 'lernst', 'fährst', 'freust', 'bleibst', 'schickst', 'kennst', 'liebst', 'denkst', 'hilfst', 'gibst', 'nimmst']
+def _rx(words):
+    return re.compile(r'(?<![\wäöüÄÖÜß])(?:' + '|'.join(re.escape(w) for w in sorted(set(words), key=len, reverse=True)) + r')(?![\wäöüÄÖÜß])')
+_RX_F, _RX_I = _rx(_FP), _rx(_IP)
+_RX_DU = re.compile(r'(?<![\wäöüÄÖÜß])(' + '|'.join(sorted(_DU, key=len, reverse=True)) + r')(?![\wäöüÄÖÜß])')
+def _mark_text(t, kind):
+    if kind == 'F':
+        return _RX_F.sub(lambda m: '<mark class="dfF">%s</mark>' % m.group(0), t)
+    t = _RX_DU.sub(lambda m: '<mark class="dfI">%s<b>%s</b></mark>' % (m.group(0)[:-2], m.group(0)[-2:]), t)
+    parts = re.split(r'(<[^>]+>)', t); out = []; inmark = False
+    for p in parts:
+        if p.startswith('<'):
+            if p.startswith('<mark'): inmark = True
+            elif p.startswith('</mark'): inmark = False
+            out.append(p)
+        else: out.append(p if inmark else _RX_I.sub(lambda m: '<mark class="dfI">%s</mark>' % m.group(0), p))
+    return ''.join(out)
+def dh(html, kind):
+    """kind 'F' or 'I'. Only the German (.de) elements are marked; tags and the English lines stay untouched."""
+    def one(m):
+        parts = re.split(r'(<[^>]+>)', m.group(2))
+        return m.group(1) + ''.join(p if p.startswith('<') else _mark_text(p, kind) for p in parts) + m.group(3)
+    return re.sub(r'(<(?:p|li) class="[^"]*\bde\b[^"]*">)(.*?)(</(?:p|li)>)', one, html, flags=re.S)
 def col(items): return items
 def sbs_row(label, a, b):
-    return '<div class="sb-r"><div class="sb-l">%s</div><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div>' % (label, a, b)
+    return '<div class="sb-r"><div class="sb-l">%s</div><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div>' % (label, dh(a, 'F'), dh(b, 'I'))
 def lines_html(lines):
     return ''.join('<p class="de">%s</p><p class="en">%s</p>' % (mk(d), e(n)) for d, n in lines) if lines else '<p class="mut">—</p>'
 
@@ -183,7 +216,7 @@ def banks_side():
     out = ''
     for lab, ft, it in BP:
         a, b = bank_by_title('formal', ft), bank_by_title('informal', it)
-        out += '<details class="bk"><summary><b>%s</b></summary><div class="sb-r"><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div></details>' % (e(lab), lines_html(a), lines_html(b))
+        out += '<details class="bk"><summary><b>%s</b></summary><div class="sb-r"><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div></details>' % (e(lab), dh(lines_html(a), 'F'), dh(lines_html(b), 'I'))
     return out
 
 SKP = [(0, 1), (1, 2), (2, 3), (3, 0)]
@@ -211,11 +244,12 @@ def mail_html(L):
 def mails_side():
     out = ''
     for f, i, lab in EP:
-        out += '<details class="lt sbm"><summary><b>%s</b><small>%s | %s</small></summary><div class="sb-r"><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div></details>' % (e(lab), 'Sie', 'du', mail_html(ALLE[f]), mail_html(ALLE[i]))
+        out += '<details class="lt sbm"><summary><b>%s</b><small>%s | %s</small></summary><div class="sb-r"><div class="sb-c f">%s</div><div class="sb-c i">%s</div></div></details>' % (e(lab), 'Sie', 'du', dh(mail_html(ALLE[f]), 'F'), dh(mail_html(ALLE[i]), 'I'))
     return out
 
 SIDE = '''<section id="vergleich"><h2>Vergleich: Sie und du nebeneinander <small>Formal and informal side by side</small></h2>
 <p class="en note">Everything from the two groups above, written again in two columns: left = formal (Sie), right = informal (du). Same function in each row, so you can see exactly what changes.</p>
+<p class="legend-df"><b>Colour code:</b> <mark class="dfF">blue</mark> = typical formal (Sie) signal: <mark class="dfF">Sie</mark>, <mark class="dfF">Ihnen</mark>, <mark class="dfF">Ihre</mark>, <mark class="dfF">Könnten</mark>, <mark class="dfF">mitteilen</mark>, <mark class="dfF">Mit freundlichen Grüßen</mark>. <mark class="dfI">orange</mark> = typical informal (du) signal: <mark class="dfI">du</mark>, <mark class="dfI">dir</mark>, <mark class="dfI">deine</mark>, du-verbs like <mark class="dfI">kann<b>st</b></mark>, short commands like <mark class="dfI">Schreib</mark>, <mark class="dfI">Hallo</mark>, <mark class="dfI">Liebe Grüße</mark>. The bold <b>st</b> is the du-ending. Rule of thumb: Sie / Ihr + Konjunktiv (<i>Könnten Sie …?</i>) for formal, du / dein + du-ending (<i>Kannst du …?</i>) for informal.</p>
 <div class="sb-h"><div></div><div class="f">Formell (Sie)</div><div class="i">Informell (du)</div></div>
 <h3 class="sh">1 · Die wichtigsten Unterschiede</h3>%s
 <h3 class="sh">2 · Universal-Vorlage</h3>%s
@@ -223,6 +257,8 @@ SIDE = '''<section id="vergleich"><h2>Vergleich: Sie und du nebeneinander <small
 <h3 class="sh">4 · Gerüste</h3>%s
 <h3 class="sh">5 · Beispiel-E-Mails <small class="en">same or similar situations</small></h3>%s</section>''' % (basics(), tpl_side(), banks_side(), skel_side(), mails_side())
 CSS_SB = '''
+mark.dfF,mark.dfI{border-radius:4px;padding:0 3px;font-weight:700;color:inherit}mark.dfF{background:#cfe3f7;color:#0b3f6e;box-shadow:inset 0 -2px #1d4f7a}mark.dfI{background:#ffddb0;color:#7a3500;box-shadow:inset 0 -2px #c96a00}mark.dfI b{text-decoration:underline;text-decoration-thickness:2px}
+.legend-df{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.88rem;line-height:1.7;margin:10px 0}
 .alt{font:700 .72rem system-ui;color:#6b6b6b;margin:.7em 0 .1em;border-top:1px dashed #ccc;padding-top:.4em}
 .sb-h{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:6px;position:sticky;top:46px;z-index:4;margin:8px 0 0}.sb-h div{font:800 .85rem system-ui;padding:6px 8px;border-radius:8px;text-align:center}
 .sb-h .f{background:#d9e8f5;color:#12364f}.sb-h .i{background:#ffe6c7;color:#6b3a00}
